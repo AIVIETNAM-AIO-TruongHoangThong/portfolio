@@ -10,25 +10,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#FF3366", // Crimson
-        secondary: "#18181B", // Zinc 900
-        accent: "#E11D48", // Rose 600
-        "background-light": "#FAFAFA", // Zinc 50
-        "background-dark": "#09090B", // Zinc 950
-        "surface-light": "#FFFFFF",
-        "surface-dark": "#18181B", // Zinc 900
-        "text-light": "#27272A", // Zinc 800
-        "text-dark": "#E4E4E7", // Zinc 200
-        "tech-border": "#27272A", // Zinc 800
+        primary: {
+          DEFAULT: "#0F766E", // Deep Pine / Teal 700
+          hover: "#115E59",   // Teal 800
+          light: "#2DD4BF",   // Teal 400
+        },
+        canvas: {
+          light: "#FAF9F6",   // Warm Ivory
+          dark: "#111110",    // Deep Warm Charcoal
+        },
+        surface: {
+          light: "#FFFFFF",
+          dark: "#191816",
+        },
+        subtle: {
+          light: "#F3F1EC",
+          dark: "#22211E",
+        },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "sans-serif"],
-        display: ["var(--font-newsreader)", "serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-newsreader)", "Georgia", "serif"],
         mono: ["var(--font-jetbrains-mono)", "monospace"],
-      },
-      backgroundImage: {
-        "grid-pattern":
-          "linear-gradient(to right, rgba(59, 130, 246, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(59, 130, 246, 0.1) 1px, transparent 1px)",
       },
     },
   },

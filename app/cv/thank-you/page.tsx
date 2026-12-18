@@ -6,9 +6,7 @@ import { useRouter } from 'next/navigation';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 
-
 export default function CVThankYouPage() {
-  
   const router = useRouter();
 
   useEffect(() => {
@@ -21,50 +19,42 @@ export default function CVThankYouPage() {
 
     sessionStorage.removeItem('cv_form_submitted');
   }, [router]);
+
   return (
-    <>
+    <div className="min-h-screen bg-canvas-light dark:bg-canvas-dark flex flex-col justify-between transition-colors duration-300">
       <Navigation />
 
-      <main className="flex-grow pt-20 relative z-10 min-h-screen">
-        {/* Background Effects */}
-        <div className="fixed inset-0 pointer-events-none z-0">
-          <div className="absolute inset-0 tech-grid opacity-[0.4]"></div>
-        </div>
-        <div className="fixed top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-primary/20 opacity-20 pointer-events-none z-0"></div>
-        <div className="fixed bottom-0 left-0 -mb-20 -ml-20 w-96 h-96 bg-accent/20 opacity-20 pointer-events-none z-0"></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-24 relative z-10">
-          <div className="max-w-2xl mx-auto text-center">
-            <div className="mb-8">
-              <span className="material-icons text-6xl text-primary mb-4">check_circle</span>
-              <h1 className="text-4xl font-display font-medium text-zinc-900 dark:text-white mb-4">
-                {"Thanks for your interest!"}
-              </h1>
-              <p className="text-lg text-zinc-600 dark:text-zinc-400 mb-8">
-                {"I've received your request and sent you my CV. You can also download it directly below."}
-              </p>
-            </div>
+      <main className="flex-grow pt-32 pb-20 flex items-center">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="rounded-2xl bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 p-8 sm:p-12 shadow-sm">
+            <span className="material-icons text-5xl text-primary dark:text-primary-light mb-4">
+              check_circle
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-display font-medium text-stone-900 dark:text-stone-100 mb-4">
+              Thanks for your interest!
+            </h1>
+            <p className="text-base sm:text-lg text-stone-600 dark:text-stone-400 mb-8 leading-relaxed">
+              I&apos;ve received your request and sent you my CV. You can also download it directly below.
+            </p>
 
             <div className="space-y-6">
               <a
                 href="https://drive.google.com/file/d/15-0phEBouJbXynK5b2rSj95OtkmN-KpH/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-primary hover:bg-blue-600 font-mono transition-all duration-300 hover:-[0_0_20px_rgba(59,130,246,0.4)]"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-medium text-white bg-primary hover:bg-primary-hover transition-colors shadow-sm"
               >
-                <span className="mr-3 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300">&gt;</span>
-                <span className="material-icons text-xl mr-2">download</span>
-                {"Download CV"}
-                <span className="ml-2 material-icons text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                <span className="material-icons text-lg">download</span>
+                <span>Download CV</span>
               </a>
 
-              <div className="pt-6 border-t border-zinc-300 dark:border-zinc-700">
+              <div className="pt-6 border-t border-stone-200 dark:border-stone-800">
                 <Link
                   href="/"
-                  className="inline-flex items-center text-primary hover:text-blue-600 font-mono text-sm transition-colors"
+                  className="inline-flex items-center gap-1.5 text-primary dark:text-primary-light hover:underline text-sm font-medium"
                 >
-                  <span className="material-icons text-sm mr-1">arrow_back</span>
-                  {"Back to Home"}
+                  <span className="material-icons text-base">arrow_back</span>
+                  <span>Back to Home</span>
                 </Link>
               </div>
             </div>
@@ -73,6 +63,6 @@ export default function CVThankYouPage() {
       </main>
 
       <Footer />
-    </>
+    </div>
   );
 }

@@ -19,51 +19,43 @@ export default async function BlogPostDetail({ params }: PageProps) {
   const post = getBlogPostBySlug(resolvedParams.slug) || BLOG_POSTS[0];
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 flex flex-col justify-between selection:bg-primary selection:text-white">
+    <div className="min-h-screen bg-canvas-light dark:bg-canvas-dark text-stone-900 dark:text-stone-100 flex flex-col justify-between transition-colors duration-300">
       <Navigation />
 
       <main className="flex-grow pt-32 pb-24">
         <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* Breadcrumb & Navigation */}
+          {/* Breadcrumb */}
           <div className="mb-8 flex items-center justify-between">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 font-mono text-xs text-zinc-500 hover:text-primary dark:text-zinc-400 dark:hover:text-primary transition-colors"
+              className="inline-flex items-center gap-2 text-sm text-stone-500 hover:text-primary dark:text-primary-light dark:text-stone-400 dark:hover:text-primary dark:text-primary-light-light transition-colors"
             >
-              <span className="material-icons text-sm">arrow_back</span>
-              <span>cd ../blog</span>
+              <span className="material-icons text-base">arrow_back</span>
+              <span>Back to Blog</span>
             </Link>
-            <div className="flex items-center gap-2 font-mono text-xs text-zinc-400 dark:text-zinc-500">
-              <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>THINKING_OUT_LOUD // {post.id.toUpperCase()}</span>
-            </div>
+            <span className="text-xs text-stone-500 dark:text-stone-400">
+              {post.readTime}
+            </span>
           </div>
 
           {/* Post Header */}
-          <header className="mb-12 border-b border-zinc-200 dark:border-zinc-800 pb-10">
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className="px-3 py-1 font-mono text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
+          <header className="mb-10 border-b border-stone-200 dark:border-stone-800 pb-10">
+            <div className="flex flex-wrap items-center gap-3 mb-4 text-xs text-stone-500 dark:text-stone-400">
+              <span className="px-3 py-1 rounded-full font-medium bg-primary/10 dark:bg-primary-light/10 text-primary dark:text-primary dark:text-primary-light-light border border-primary/20 dark:border-primary-light/20">
                 {post.category}
               </span>
-              <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-                {post.date}
-              </span>
-              <span className="text-zinc-300 dark:text-zinc-700">•</span>
-              <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-                {post.readTime}
-              </span>
-              <span className="text-zinc-300 dark:text-zinc-700">•</span>
-              <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-                By {post.author}
-              </span>
+              <span>{post.date}</span>
+              <span className="text-stone-300 dark:text-stone-700">·</span>
+              <span>{post.readTime}</span>
+              <span className="text-stone-300 dark:text-stone-700">·</span>
+              <span>By {post.author}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mb-6 leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-medium tracking-tight text-stone-900 dark:text-stone-50 mb-5 leading-tight">
               {post.title}
             </h1>
-            
-            <p className="text-lg sm:text-xl font-display italic text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
+
+            <p className="text-lg sm:text-xl font-display italic text-stone-600 dark:text-stone-300 leading-relaxed max-w-3xl">
               {post.subtitle}
             </p>
           </header>
@@ -73,30 +65,30 @@ export default async function BlogPostDetail({ params }: PageProps) {
             <Image
               src={
                 post.id === 'the-detective-vs-the-blacksmith'
-                  ? "/detective_blacksmith_cover.jpg"
+                  ? '/detective_blacksmith_cover.jpg'
                   : post.id === 'learning-ai-changed-how-i-see-software-industry'
-                  ? "/enterprise_ai_cover.jpg"
-                  : "/ai_engineering_blog_cover_v2.jpg"
+                  ? '/enterprise_ai_cover.jpg'
+                  : '/ai_engineering_blog_cover_v2.jpg'
               }
               alt={`${post.category} Cover`}
               width={1200}
               height={675}
-              className="w-full h-auto rounded-xl object-cover shadow-xl border border-zinc-200 dark:border-zinc-800"
+              className="w-full h-auto rounded-2xl object-cover shadow-sm border border-stone-200 dark:border-stone-800"
               priority
             />
           </div>
 
           {/* Executive Summary Callout */}
-          <div className="my-8 p-6 bg-zinc-100 dark:bg-zinc-900/60 border-l-4 border-primary border-y border-r border-zinc-200 dark:border-zinc-800 font-mono text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-            <div className="flex items-center gap-2 mb-2 font-bold text-primary">
-              <span className="material-icons text-base">terminal</span>
-              <span>THE_STARTING_QUESTION</span>
+          <div className="my-8 p-6 rounded-2xl bg-subtle-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 border-l-4 border-l-primary dark:border-l-primary-light text-sm leading-relaxed text-stone-700 dark:text-stone-300">
+            <div className="flex items-center gap-2 mb-2 font-semibold text-primary dark:text-primary dark:text-primary-light-light text-xs uppercase tracking-wider">
+              <span className="material-icons text-base">article</span>
+              <span>The Starting Question</span>
             </div>
             <p>{post.excerpt}</p>
           </div>
 
           {/* Article Body Content */}
-          <div className="prose prose-zinc dark:prose-invert max-w-none space-y-12 text-zinc-800 dark:text-zinc-200 text-base sm:text-lg leading-relaxed font-sans">
+          <div className="prose prose-stone dark:prose-invert max-w-none space-y-12 text-stone-800 dark:text-stone-200 text-base sm:text-lg leading-relaxed font-sans">
             {post.id === 'the-detective-vs-the-blacksmith' ? (
               <DetectiveVsBlacksmithContent />
             ) : post.id === 'learning-ai-changed-how-i-see-software-industry' ? (
@@ -106,9 +98,9 @@ export default async function BlogPostDetail({ params }: PageProps) {
 
             {/* SECTION 1: Honest Confusion & Skepticism */}
             <section id="honest-confusion" className="space-y-6">
-              <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-                <span className="font-mono text-sm text-primary font-bold">01.</span>
-                <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+              <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+                <span className="font-mono text-sm text-primary dark:text-primary-light font-bold">01.</span>
+                <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
                   The Core Dilemma: Is This Just API Plumbing?
                 </h2>
               </div>
@@ -121,7 +113,7 @@ export default async function BlogPostDetail({ params }: PageProps) {
                 Every morning on my feed, everyone is talking about &quot;AI Engineers,&quot; autonomous agent frameworks, and multi-step reasoning loops. But when I actually looked at the code inside a lot of these hyped repositories, I couldn&apos;t stop asking myself a skeptical question:
               </p>
 
-              <blockquote className="border-l-4 border-primary pl-6 py-2 italic font-display text-xl text-zinc-700 dark:text-zinc-300 my-6 bg-primary/5">
+              <blockquote className="border-l-4 border-primary pl-6 py-2 italic font-display text-xl text-stone-700 dark:text-stone-300 my-6 bg-primary/5">
                 &ldquo;Isn&apos;t all of this still just calling OpenAI or Anthropic endpoints under the hood? Aren&apos;t we just stringing together prompt templates, parsing JSON strings, and pretending it&apos;s new systems engineering? Where does the real AI live?&rdquo;
               </blockquote>
 
@@ -136,9 +128,9 @@ export default async function BlogPostDetail({ params }: PageProps) {
 
             {/* SECTION 2: Challenging the Assumption */}
             <section id="challenging-assumptions" className="space-y-6">
-              <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-                <span className="font-mono text-sm text-primary font-bold">02.</span>
-                <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+              <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+                <span className="font-mono text-sm text-primary dark:text-primary-light font-bold">02.</span>
+                <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
                   Challenging My Own Assumption: LLMs as Cognitive CPUs
                 </h2>
               </div>
@@ -151,7 +143,7 @@ export default async function BlogPostDetail({ params }: PageProps) {
                 He asked me a simple question about systems design:
               </p>
 
-              <blockquote className="border-l-4 border-primary pl-6 py-2 italic font-display text-xl text-zinc-700 dark:text-zinc-300 my-6 bg-primary/5">
+              <blockquote className="border-l-4 border-primary pl-6 py-2 italic font-display text-xl text-stone-700 dark:text-stone-300 my-6 bg-primary/5">
                 &ldquo;When you build a distributed database, do you care more about how silicon gates inside the CPU flip bits, or do you care about consensus protocols, write-ahead logs, page caches, and memory barriers built on top of it?&rdquo;
               </blockquote>
 
@@ -168,37 +160,37 @@ export default async function BlogPostDetail({ params }: PageProps) {
               </p>
 
               <p>
-                Calling an API isn&apos;t the hard part - anyone can <code className="font-mono text-sm px-1.5 py-0.5 bg-zinc-200 dark:bg-zinc-800">pip install</code> an SDK and burn through $50 in API credits in five minutes. The hard part is building software that produces predictable, type-safe telemetry out of an inherently stochastic model that might randomly decide to return JSON wrapped in markdown code blocks.
+                Calling an API isn&apos;t the hard part - anyone can <code className="font-mono text-sm px-1.5 py-0.5 bg-stone-200 dark:bg-stone-800 rounded">pip install</code> an SDK and burn through $50 in API credits in five minutes. The hard part is building software that produces predictable, type-safe telemetry out of an inherently stochastic model that might randomly decide to return JSON wrapped in markdown code blocks.
               </p>
 
               {/* Side-by-Side Comparison */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
                 {/* Low-Level Model Mechanics */}
-                <div className="p-6 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-none shadow-sm flex flex-col justify-between">
+                <div className="p-6 bg-subtle-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between mb-3 border-b border-zinc-200 dark:border-zinc-800 pb-2">
-                      <span className="font-mono text-xs text-primary font-bold tracking-wider uppercase">
+                    <div className="flex items-center justify-between mb-3 border-b border-stone-200 dark:border-stone-800 pb-2">
+                      <span className="font-mono text-xs text-primary dark:text-primary dark:text-primary-light-light font-bold tracking-wider uppercase">
                         [ Model-Centric ]
                       </span>
-                      <span className="font-mono text-[10px] text-zinc-500 uppercase">Tensor Physics</span>
+                      <span className="font-mono text-[10px] text-stone-500 uppercase">Tensor Physics</span>
                     </div>
-                    <h3 className="font-display font-bold text-lg text-zinc-900 dark:text-zinc-100 mb-2">
+                    <h3 className="font-display font-bold text-lg text-stone-900 dark:text-stone-100 mb-2">
                       Low-Level Model Mechanics
                     </h3>
-                    <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
+                    <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed mb-4">
                       Optimizing token log-probabilities, loss curves, gradient norms, attention heads, and GPU memory bandwidth.
                     </p>
                   </div>
 
-                  <div className="border border-zinc-800 bg-zinc-950 font-mono text-xs">
-                    <div className="flex items-center gap-1.5 px-3 py-2 bg-zinc-900/90 border-b border-zinc-800">
-                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-                      <span className="ml-2 text-[10px] text-zinc-400">attention_kernel.py</span>
+                  <div className="rounded-xl overflow-hidden border border-stone-800 bg-[#141413] font-mono text-xs">
+                    <div className="flex items-center gap-1.5 px-3 py-2 bg-[#1c1b19] border-b border-stone-800">
+                      <span className="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+                      <span className="ml-2 text-[10px] text-stone-400">attention_kernel.py</span>
                     </div>
-                    <pre className="p-4 text-zinc-300 overflow-x-auto whitespace-pre leading-relaxed font-mono text-[11px]">
-                      <span className="text-zinc-500"># PyTorch Attention Kernel</span>{'\n'}
+                    <pre className="p-4 text-stone-300 overflow-x-auto whitespace-pre leading-relaxed font-mono text-[11px]">
+                      <span className="text-stone-500"># PyTorch Attention Kernel</span>{'\n'}
                       attn_weights = torch.matmul(q, k.transpose(-2, -1)) / math.sqrt(d_k){'\n'}
                       attn_probs = F.softmax(attn_weights, dim=-1){'\n'}
                       output = torch.matmul(attn_probs, v)
@@ -207,35 +199,35 @@ export default async function BlogPostDetail({ params }: PageProps) {
                 </div>
 
                 {/* Systems-Level Orchestration */}
-                <div className="p-6 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-none shadow-sm flex flex-col justify-between">
+                <div className="p-6 bg-subtle-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between mb-3 border-b border-zinc-200 dark:border-zinc-800 pb-2">
-                      <span className="font-mono text-xs text-emerald-500 font-bold tracking-wider uppercase">
+                    <div className="flex items-center justify-between mb-3 border-b border-stone-200 dark:border-stone-800 pb-2">
+                      <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-bold tracking-wider uppercase">
                         [ System-Centric ]
                       </span>
-                      <span className="font-mono text-[10px] text-zinc-500 uppercase">Control Level</span>
+                      <span className="font-mono text-[10px] text-stone-500 uppercase">Control Level</span>
                     </div>
-                    <h3 className="font-display font-bold text-lg text-zinc-900 dark:text-zinc-100 mb-2">
+                    <h3 className="font-display font-bold text-lg text-stone-900 dark:text-stone-100 mb-2">
                       Systems-Level Orchestration
                     </h3>
-                    <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
+                    <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed mb-4">
                       Structuring schemas, state transitions, tool execution registries, fallbacks, and static type bounds.
                     </p>
                   </div>
 
-                  <div className="border border-zinc-800 bg-zinc-950 font-mono text-xs">
-                    <div className="flex items-center gap-1.5 px-3 py-2 bg-zinc-900/90 border-b border-zinc-800">
-                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-                      <span className="ml-2 text-[10px] text-zinc-400">type_safe_agent.py</span>
+                  <div className="rounded-xl overflow-hidden border border-stone-800 bg-[#141413] font-mono text-xs">
+                    <div className="flex items-center gap-1.5 px-3 py-2 bg-[#1c1b19] border-b border-stone-800">
+                      <span className="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+                      <span className="ml-2 text-[10px] text-stone-400">type_safe_agent.py</span>
                     </div>
-                    <pre className="p-4 text-zinc-300 overflow-x-auto whitespace-pre leading-relaxed font-mono text-[11px]">
-                      <span className="text-zinc-500"># Pydantic AI Type-Safe Agent</span>{'\n'}
+                    <pre className="p-4 text-stone-300 overflow-x-auto whitespace-pre leading-relaxed font-mono text-[11px]">
+                      <span className="text-stone-500"># Pydantic AI Type-Safe Agent</span>{'\n'}
                       <span className="text-emerald-400">@agent.tool</span>{'\n'}
-                      <span className="text-primary font-semibold">async def</span> query_db(ctx: RunContext, sql: SQLQuery) -&gt; QueryResult:{'\n'}
+                      <span className="text-teal-400 font-semibold">async def</span> query_db(ctx: RunContext, sql: SQLQuery) -&gt; QueryResult:{'\n'}
                       {'    '}validated = ctx.deps.verifier.check(sql){'\n'}
-                      {'    '}<span className="text-primary font-semibold">return await</span> ctx.deps.db.execute(validated)
+                      {'    '}<span className="text-teal-400 font-semibold">return await</span> ctx.deps.db.execute(validated)
                     </pre>
                   </div>
                 </div>
@@ -248,9 +240,9 @@ export default async function BlogPostDetail({ params }: PageProps) {
 
             {/* SECTION 3: Digging into Mechanisms */}
             <section id="mechanism-breakdown" className="space-y-6">
-              <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-                <span className="font-mono text-sm text-primary font-bold">03.</span>
-                <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+              <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+                <span className="font-mono text-sm text-primary dark:text-primary-light font-bold">03.</span>
+                <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
                   Peeling Back the Abstraction Layers
                 </h2>
               </div>
@@ -260,49 +252,49 @@ export default async function BlogPostDetail({ params }: PageProps) {
               </p>
 
               {/* Mechanism 1 */}
-              <div className="space-y-3 p-6 bg-zinc-100/80 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800">
-                <div className="font-mono text-xs text-primary font-bold tracking-widest uppercase">
+              <div className="space-y-3 p-6 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
+                <div className="font-mono text-xs text-primary dark:text-primary-light font-bold tracking-widest uppercase">
                   MECHANISM 01 // CONTROL FLOW
                 </div>
-                <h3 className="text-xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+                <h3 className="text-xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
                   Agents vs. Traditional Web Code
                 </h3>
-                <p className="text-base text-zinc-700 dark:text-zinc-300">
-                  Traditional web applications execute static decision trees: an incoming HTTP request hits an endpoint, runs nested <code className="font-mono text-sm px-1.5 py-0.5 bg-zinc-200 dark:bg-zinc-800">if/else</code> checks, and calls hard-coded API chains.
+                <p className="text-base text-stone-700 dark:text-stone-300">
+                  Traditional web applications execute static decision trees: an incoming HTTP request hits an endpoint, runs nested <code className="font-mono text-sm px-1.5 py-0.5 bg-stone-200 dark:bg-stone-800 rounded">if/else</code> checks, and calls hard-coded API chains.
                 </p>
-                <p className="text-base text-zinc-700 dark:text-zinc-300">
+                <p className="text-base text-stone-700 dark:text-stone-300">
                   Agentic architectures shift decision-making into semantic space. Instead of static branches, agents ingest context, evaluate intent, autonomously select tools from a registry, assess their own intermediate execution results, and attempt self-correction when an API throws an error. That isn&apos;t simple scripting - it&apos;s dynamic control flow.
                 </p>
               </div>
 
               {/* Mechanism 2 */}
-              <div className="space-y-3 p-6 bg-zinc-100/80 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800">
-                <div className="font-mono text-xs text-primary font-bold tracking-widest uppercase">
+              <div className="space-y-3 p-6 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
+                <div className="font-mono text-xs text-primary dark:text-primary-light font-bold tracking-widest uppercase">
                   MECHANISM 02 // DATA ARCHITECTURE
                 </div>
-                <h3 className="text-xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+                <h3 className="text-xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
                   Agents as Intelligent Controllers Over Databases
                 </h3>
-                <p className="text-base text-zinc-700 dark:text-zinc-300">
+                <p className="text-base text-stone-700 dark:text-stone-300">
                   There&apos;s a popular myth that AI agents will somehow make relational SQL databases obsolete. But why would they? You don&apos;t use an LLM to replace fast B-tree index lookups or ACID-compliant joins.
                 </p>
-                <p className="text-base text-zinc-700 dark:text-zinc-300">
+                <p className="text-base text-stone-700 dark:text-stone-300">
                   We use agents as an <strong>intelligent controller</strong> positioned above relational and vector databases to handle human chaos. Human intent is messy and ambiguous; relational databases demand crisp SQL. The agent acts as a cognitive buffer - interpreting messy Text-to-SQL intent, resolving entity ambiguities, enriching dirty text, and reasoning through business edge cases before committing state to storage.
                 </p>
               </div>
 
               {/* Mechanism 3 */}
-              <div className="space-y-3 p-6 bg-zinc-100/80 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800">
-                <div className="font-mono text-xs text-primary font-bold tracking-widest uppercase">
+              <div className="space-y-3 p-6 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
+                <div className="font-mono text-xs text-primary dark:text-primary-light font-bold tracking-widest uppercase">
                   MECHANISM 03 // COMPETITIVE ARENAS
                 </div>
-                <h3 className="text-xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
-                  Lessons from the <a href="https://aichallenge.hochiminhcity.gov.vn/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors underline">Ho Chi Minh City AI Challenge (HCMC AIC)</a>
+                <h3 className="text-xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
+                  Lessons from the <a href="https://aichallenge.hochiminhcity.gov.vn/" target="_blank" rel="noopener noreferrer" className="hover:text-primary dark:text-primary-light transition-colors underline">Ho Chi Minh City AI Challenge (HCMC AIC)</a>
                 </h3>
-                <p className="text-base text-zinc-700 dark:text-zinc-300">
-                  I&apos;m seeing this firsthand right now - as of writing this post, I&apos;m actively preparing and competing in the <a href="https://aichallenge.hochiminhcity.gov.vn/" target="_blank" rel="noopener noreferrer" className="text-primary underline hover:opacity-80 transition-opacity font-semibold">Ho Chi Minh City AI Challenge (HCMC AIC)</a>.
+                <p className="text-base text-stone-700 dark:text-stone-300">
+                  I&apos;m seeing this firsthand right now - as of writing this post, I&apos;m actively preparing and competing in the <a href="https://aichallenge.hochiminhcity.gov.vn/" target="_blank" rel="noopener noreferrer" className="text-primary dark:text-primary-light underline hover:opacity-80 transition-opacity font-semibold">Ho Chi Minh City AI Challenge (HCMC AIC)</a>.
                 </p>
-                <p className="text-base text-zinc-700 dark:text-zinc-300">
+                <p className="text-base text-stone-700 dark:text-stone-300">
                   In these high-pressure settings, winning is never about training a 70-billion parameter model from scratch in a limited time frame. Victory comes down to system orchestration: multi-agent query expansion pipelines, indexing visual vectors across temporal keyframes, routing queries dynamically based on modality confidence, and executing sub-second hybrid searches across vector indices. System design beats brute-force training every single time.
                 </p>
               </div>
@@ -310,9 +302,9 @@ export default async function BlogPostDetail({ params }: PageProps) {
 
             {/* SECTION 4: Arriving at the Conclusion */}
             <section id="conclusion" className="space-y-6">
-              <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-                <span className="font-mono text-sm text-primary font-bold">04.</span>
-                <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+              <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+                <span className="font-mono text-sm text-primary dark:text-primary-light font-bold">04.</span>
+                <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
                   My Strategic Path Forward: The Hybrid Engineer
                 </h2>
               </div>
@@ -326,38 +318,38 @@ export default async function BlogPostDetail({ params }: PageProps) {
               </p>
 
               <p>
-                That&apos;s why I&apos;ve been systematically grounding myself in traditional AI fundamentals - working through the mathematics, linear algebra, and classical deep learning architectures in the <a href="https://aivietnam.edu.vn/" target="_blank" rel="noopener noreferrer" className="text-primary underline hover:opacity-80 transition-opacity">AI Viet Nam (AIO)</a> program - while keeping my primary identity and focus as a production software engineer.
+                That&apos;s why I&apos;ve been systematically grounding myself in traditional AI fundamentals - working through the mathematics, linear algebra, and classical deep learning architectures in the <a href="https://aivietnam.edu.vn/" target="_blank" rel="noopener noreferrer" className="text-primary dark:text-primary-light underline hover:opacity-80 transition-opacity">AI Viet Nam (AIO)</a> program - while keeping my primary identity and focus as a production software engineer.
               </p>
 
               <p>
                 The strongest agent developers are those who deeply understand token mechanics, attention saturation, and quantization degradation under the hood. And the best model engineers are those who understand how downstream production systems consume their weights in real-world infrastructure.
               </p>
 
-              <div className="p-8 bg-zinc-900 text-zinc-100 border border-primary/40 my-8 shadow-2xl space-y-6">
-                <div className="flex items-center gap-3 border-b border-zinc-800 pb-4">
-                  <span className="material-icons text-primary text-xl">flag</span>
-                  <h3 className="font-mono text-sm font-bold text-primary tracking-wider uppercase m-0">
-                    MY_PATH_FORWARD // THE_HYBRID_ENGINEER
+              <div className="p-8 rounded-2xl bg-subtle-light dark:bg-surface-dark text-stone-900 dark:text-stone-100 border border-stone-200 dark:border-stone-800 my-8 shadow-sm space-y-6">
+                <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-4">
+                  <span className="material-icons text-primary dark:text-primary dark:text-primary-light-light text-xl">flag</span>
+                  <h3 className="text-xs font-semibold text-primary dark:text-primary dark:text-primary-light-light tracking-wider uppercase m-0">
+                    The Hybrid Engineer Path
                   </h3>
                 </div>
 
-                <p className="font-display text-lg text-zinc-200 leading-relaxed italic">
+                <p className="font-display text-lg text-stone-700 dark:text-stone-200 leading-relaxed italic">
                   &ldquo;My path forward to bridge both worlds is mastering deep learning fundamentals under the hood, while using my backend engineering foundation to build type-safe, production-grade AI systems.&rdquo;
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  <div className="p-4 bg-zinc-950 border border-zinc-800">
-                    <div className="font-mono text-xs text-primary font-bold mb-1">STEP 1: THE FOUNDATION</div>
-                    <div className="font-bold text-sm text-white mb-2">Deep Learning &amp; Model Mechanics</div>
-                    <p className="text-xs font-mono text-zinc-400">
+                  <div className="p-4 rounded-xl bg-surface-light dark:bg-canvas-dark border border-stone-200 dark:border-stone-800">
+                    <div className="text-xs text-primary dark:text-primary dark:text-primary-light-light font-semibold mb-1">Step 1 · Foundation</div>
+                    <div className="font-semibold text-sm text-stone-900 dark:text-stone-100 mb-2">Deep Learning &amp; Model Mechanics</div>
+                    <p className="text-xs text-stone-600 dark:text-stone-400">
                       Understanding vector space math, attention mechanisms, embeddings, and token behavior from first principles.
                     </p>
                   </div>
 
-                  <div className="p-4 bg-zinc-950 border border-zinc-800">
-                    <div className="font-mono text-xs text-emerald-400 font-bold mb-1">STEP 2: THE SYSTEMS</div>
-                    <div className="font-bold text-sm text-white mb-2">Type-Safe Agent Orchestration</div>
-                    <p className="text-xs font-mono text-zinc-400">
+                  <div className="p-4 rounded-xl bg-surface-light dark:bg-canvas-dark border border-stone-200 dark:border-stone-800">
+                    <div className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold mb-1">Step 2 · Systems</div>
+                    <div className="font-semibold text-sm text-stone-900 dark:text-stone-100 mb-2">Type-Safe Agent Orchestration</div>
+                    <p className="text-xs text-stone-600 dark:text-stone-400">
                       Building deterministic, production-grade agent runtimes using <strong>Pydantic AI</strong>, <strong>FastAPI</strong>, and structured tool registries.
                     </p>
                   </div>
@@ -368,7 +360,7 @@ export default async function BlogPostDetail({ params }: PageProps) {
                 By mastering traditional AI model mechanics while keeping my software engineering discipline at the core, I can build systems that are both mathematically sound and enterprise-ready.
               </p>
 
-              <p className="pt-4 font-display italic text-zinc-600 dark:text-zinc-400 text-lg">
+              <p className="pt-4 font-display italic text-stone-600 dark:text-stone-400 text-lg">
                 That is the engineer I am building myself to be.
               </p>
             </section>
@@ -377,39 +369,39 @@ export default async function BlogPostDetail({ params }: PageProps) {
           </div>
 
           {/* Footer Author Bio Card */}
-          <footer className="mt-16 pt-10 border-t border-zinc-200 dark:border-zinc-800">
-            <div className="p-6 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center gap-6">
-              <div className="h-16 w-16 bg-primary/10 border border-primary flex items-center justify-center shrink-0">
-                <span className="font-mono font-bold text-2xl text-primary">&gt;_</span>
+          <footer className="mt-16 pt-10 border-t border-stone-200 dark:border-stone-800">
+            <div className="p-6 rounded-2xl bg-subtle-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row items-center gap-6">
+              <div className="h-14 w-14 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 font-display text-2xl font-semibold">
+                T
               </div>
               <div className="space-y-1 text-center sm:text-left">
-                <h3 className="font-display font-bold text-lg text-zinc-900 dark:text-zinc-100">
+                <h3 className="font-display font-medium text-lg text-stone-900 dark:text-stone-100">
                   Thong Truong
                 </h3>
-                <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-                  Software Engineer | Focused on AI Systems, Deep Learning &amp; Data Engineering
+                <p className="text-xs text-stone-600 dark:text-stone-400">
+                  AI Engineer · Deep Learning, AI Systems &amp; Cloud
                 </p>
-                <div className="pt-2 flex justify-center sm:justify-start gap-4 font-mono text-xs">
+                <div className="pt-2 flex justify-center sm:justify-start gap-4 text-xs font-medium">
                   <a
                     href="https://github.com/AIVIETNAM-AIO-TruongHoangThong"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary hover:underline"
+                    className="text-primary dark:text-primary dark:text-primary-light-light hover:underline"
                   >
                     GitHub
                   </a>
-                  <span className="text-zinc-400">•</span>
+                  <span className="text-stone-400">·</span>
                   <a
                     href="https://www.linkedin.com/in/thongtr/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary hover:underline"
+                    className="text-primary dark:text-primary dark:text-primary-light-light hover:underline"
                   >
                     LinkedIn
                   </a>
-                  <span className="text-zinc-400">•</span>
-                  <Link href="/blog" className="text-primary hover:underline">
-                    Back to All Posts
+                  <span className="text-stone-400">·</span>
+                  <Link href="/blog" className="text-primary dark:text-primary dark:text-primary-light-light hover:underline">
+                    Back to All Essays
                   </Link>
                 </div>
               </div>
@@ -429,15 +421,15 @@ function LearningAiContent() {
     <>
       {/* SECTION 1: The Illusion of Pure Engineering */}
       <section id="illusion-of-pure-engineering" className="space-y-6">
-        <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <span className="font-mono text-sm text-primary font-bold">01.</span>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+        <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+          <span className="font-mono text-sm text-primary dark:text-primary-light font-bold">01.</span>
+          <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
             The Illusion of Pure Engineering
           </h2>
         </div>
 
         <p>
-          When I first enrolled in the <a href="https://aivietnam.edu.vn" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold">AIO 2026 program</a>, my goal was purely technical. I wanted to understand the mathematical mechanics behind Transformers, how multi-head self-attention computes context vectors, and how to train neural networks from first principles.
+          When I first enrolled in the <a href="https://aivietnam.edu.vn" target="_blank" rel="noopener noreferrer" className="text-primary dark:text-primary-light hover:underline font-semibold">AIO 2026 program</a>, my goal was purely technical. I wanted to understand the mathematical mechanics behind Transformers, how multi-head self-attention computes context vectors, and how to train neural networks from first principles.
         </p>
 
         <p>
@@ -448,7 +440,7 @@ function LearningAiContent() {
           However, as I started building practical AI systems and analyzing how artificial intelligence actually creates impact in the real world, a conversation with an industry mentor completely shifted my mental model:
         </p>
 
-        <blockquote className="border-l-4 border-primary pl-6 py-3 italic font-display text-xl text-zinc-700 dark:text-zinc-300 my-6 bg-primary/5">
+        <blockquote className="border-l-4 border-primary pl-6 py-3 italic font-display text-xl text-stone-700 dark:text-stone-300 my-6 bg-primary/5">
           &ldquo;Building the neural network is not the same as building the solution. The most mathematically beautiful model in the world provides exactly zero business value if it isn&apos;t integrated into a secure, scalable enterprise architecture.&rdquo;
         </blockquote>
 
@@ -459,9 +451,9 @@ function LearningAiContent() {
 
       {/* SECTION 2: Deconstructing the IT Services Spectrum */}
       <section id="deconstructing-it-spectrum" className="space-y-6">
-        <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <span className="font-mono text-sm text-primary font-bold">02.</span>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+        <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+          <span className="font-mono text-sm text-primary dark:text-primary-light font-bold">02.</span>
+          <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
             Deconstructing the IT Services Spectrum
           </h2>
         </div>
@@ -474,25 +466,25 @@ function LearningAiContent() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
           
           {/* Column 1: MBB / Strategy */}
-          <div className="p-6 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between">
+          <div className="p-6 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between mb-3 border-b border-zinc-200 dark:border-zinc-800 pb-2">
+              <div className="flex items-center justify-between mb-3 border-b border-stone-200 dark:border-stone-800 pb-2">
                 <span className="font-mono text-xs text-amber-500 font-bold tracking-wider uppercase">
                   [ Strategy Tier ]
                 </span>
-                <span className="font-mono text-[10px] text-zinc-500">MBB</span>
+                <span className="font-mono text-[10px] text-stone-500">MBB</span>
               </div>
-              <h3 className="font-display font-bold text-lg text-zinc-900 dark:text-zinc-100 mb-2">
+              <h3 className="font-display font-bold text-lg text-stone-900 dark:text-stone-100 mb-2">
                 Strategy Consulting
               </h3>
-              <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-4">
+              <p className="text-xs font-mono text-stone-500 dark:text-stone-400 mb-4">
                 McKinsey • BCG • Bain
               </p>
-              <div className="p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 font-mono text-xs text-zinc-700 dark:text-zinc-300 mb-4">
+              <div className="p-3 bg-surface-light dark:bg-canvas-dark rounded-xl border border-stone-200 dark:border-stone-800 font-mono text-xs text-stone-700 dark:text-stone-300 mb-4">
                 <strong>Core Question:</strong><br />
                 &ldquo;What should the business do?&rdquo;
               </div>
-              <ul className="text-xs text-zinc-600 dark:text-zinc-400 space-y-1.5 list-disc list-inside font-sans">
+              <ul className="text-xs text-stone-600 dark:text-stone-400 space-y-1.5 list-disc list-inside font-sans">
                 <li>Corporate &amp; market strategy</li>
                 <li>Capital allocation</li>
                 <li>Operating models</li>
@@ -502,28 +494,28 @@ function LearningAiContent() {
           </div>
 
           {/* Column 2: Technology Consulting */}
-          <div className="p-6 bg-zinc-100 dark:bg-zinc-900 border-2 border-primary flex flex-col justify-between relative shadow-md">
+          <div className="p-6 bg-subtle-light dark:bg-surface-dark rounded-2xl border-2 border-primary flex flex-col justify-between relative shadow-md">
             <div className="absolute -top-3 right-4 px-2 py-0.5 bg-primary text-white font-mono text-[10px] uppercase font-bold tracking-wider">
               High Leverage
             </div>
             <div>
-              <div className="flex items-center justify-between mb-3 border-b border-zinc-200 dark:border-zinc-800 pb-2">
-                <span className="font-mono text-xs text-primary font-bold tracking-wider uppercase">
+              <div className="flex items-center justify-between mb-3 border-b border-stone-200 dark:border-stone-800 pb-2">
+                <span className="font-mono text-xs text-primary dark:text-primary-light font-bold tracking-wider uppercase">
                   [ Architecture Tier ]
                 </span>
-                <span className="font-mono text-[10px] text-zinc-500">Consulting &amp; Systems</span>
+                <span className="font-mono text-[10px] text-stone-500">Consulting &amp; Systems</span>
               </div>
-              <h3 className="font-display font-bold text-lg text-zinc-900 dark:text-zinc-100 mb-2">
+              <h3 className="font-display font-bold text-lg text-stone-900 dark:text-stone-100 mb-2">
                 Technology Consulting
               </h3>
-              <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-4">
+              <p className="text-xs font-mono text-stone-500 dark:text-stone-400 mb-4">
                 Accenture • Capgemini • IBM • Big 4
               </p>
-              <div className="p-3 bg-primary/5 border border-primary/20 font-mono text-xs text-zinc-700 dark:text-zinc-300 mb-4">
+              <div className="p-3 bg-primary/5 border border-primary/20 font-mono text-xs text-stone-700 dark:text-stone-300 mb-4">
                 <strong>Core Question:</strong><br />
                 &ldquo;How should technology be architected to solve the business problem?&rdquo;
               </div>
-              <ul className="text-xs text-zinc-600 dark:text-zinc-400 space-y-1.5 list-disc list-inside font-sans">
+              <ul className="text-xs text-stone-600 dark:text-stone-400 space-y-1.5 list-disc list-inside font-sans">
                 <li>End-to-end solution design</li>
                 <li>Cloud &amp; enterprise architecture</li>
                 <li>AI &amp; Data engineering systems</li>
@@ -533,25 +525,25 @@ function LearningAiContent() {
           </div>
 
           {/* Column 3: Traditional ITO */}
-          <div className="p-6 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between">
+          <div className="p-6 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between mb-3 border-b border-zinc-200 dark:border-zinc-800 pb-2">
-                <span className="font-mono text-xs text-zinc-500 font-bold tracking-wider uppercase">
+              <div className="flex items-center justify-between mb-3 border-b border-stone-200 dark:border-stone-800 pb-2">
+                <span className="font-mono text-xs text-stone-500 font-bold tracking-wider uppercase">
                   [ Capacity Tier ]
                 </span>
-                <span className="font-mono text-[10px] text-zinc-500">ITO</span>
+                <span className="font-mono text-[10px] text-stone-500">ITO</span>
               </div>
-              <h3 className="font-display font-bold text-lg text-zinc-900 dark:text-zinc-100 mb-2">
+              <h3 className="font-display font-bold text-lg text-stone-900 dark:text-stone-100 mb-2">
                 Traditional IT Outsourcing
               </h3>
-              <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-4">
+              <p className="text-xs font-mono text-stone-500 dark:text-stone-400 mb-4">
                 Capacity-Based Staff Augmentation
               </p>
-              <div className="p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 font-mono text-xs text-zinc-700 dark:text-zinc-300 mb-4">
+              <div className="p-3 bg-surface-light dark:bg-canvas-dark rounded-xl border border-stone-200 dark:border-stone-800 font-mono text-xs text-stone-700 dark:text-stone-300 mb-4">
                 <strong>Core Question:</strong><br />
                 &ldquo;How many developer hours do you need?&rdquo;
               </div>
-              <ul className="text-xs text-zinc-600 dark:text-zinc-400 space-y-1.5 list-disc list-inside font-sans">
+              <ul className="text-xs text-stone-600 dark:text-stone-400 space-y-1.5 list-disc list-inside font-sans">
                 <li>Billable engineering capacity</li>
                 <li>Ticket-based coding assignments</li>
                 <li>Headcount provisioning</li>
@@ -569,9 +561,9 @@ function LearningAiContent() {
 
       {/* SECTION 3: The Economic Shockwave: How AI Transforms the Value Chain */}
       <section id="economic-shockwave" className="space-y-6">
-        <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <span className="font-mono text-sm text-primary font-bold">03.</span>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+        <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+          <span className="font-mono text-sm text-primary dark:text-primary-light font-bold">03.</span>
+          <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
             The Economic Shockwave: How AI Commoditizes Raw Hours
           </h2>
         </div>
@@ -584,7 +576,7 @@ function LearningAiContent() {
           The traditional IT outsourcing model is mathematically tethered to developer headcount:
         </p>
 
-        <div className="p-4 bg-zinc-900 text-zinc-100 font-mono text-sm border-l-4 border-amber-500 my-4 text-center">
+        <div className="p-4 rounded-xl bg-subtle-light dark:bg-surface-dark text-stone-900 dark:text-stone-100 font-mono text-sm border border-stone-200 dark:border-stone-800 border-l-4 border-l-amber-500 my-4 text-center">
           Revenue = Billable Developer Hours &times; Hourly Rate
         </div>
 
@@ -600,7 +592,7 @@ function LearningAiContent() {
           Conversely, companies like Accenture and modern technology consulting practices operate under a fundamentally different value proposition:
         </p>
 
-        <blockquote className="border-l-4 border-emerald-500 pl-6 py-2 italic font-display text-xl text-zinc-700 dark:text-zinc-300 my-6 bg-emerald-500/5">
+        <blockquote className="border-l-4 border-emerald-500 pl-6 py-2 italic font-display text-xl text-stone-700 dark:text-stone-300 my-6 bg-emerald-500/5">
           &ldquo;Instead of selling 500 developer hours, we sell the end-to-end technology solution that unlocks business transformation.&rdquo;
         </blockquote>
 
@@ -613,36 +605,36 @@ function LearningAiContent() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 font-mono text-xs">
-          <div className="p-4 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-            <span className="text-primary font-bold block mb-1">01. BUSINESS PROBLEM FORMULATION</span>
-            <span className="text-zinc-600 dark:text-zinc-400">Translating ambiguous organizational bottlenecks into precise technical requirements.</span>
+          <div className="p-4 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
+            <span className="text-primary dark:text-primary-light font-bold block mb-1">01. BUSINESS PROBLEM FORMULATION</span>
+            <span className="text-stone-600 dark:text-stone-400">Translating ambiguous organizational bottlenecks into precise technical requirements.</span>
           </div>
-          <div className="p-4 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <div className="p-4 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
             <span className="text-emerald-500 font-bold block mb-1">02. ENTERPRISE AI ARCHITECTURE</span>
-            <span className="text-zinc-600 dark:text-zinc-400">Designing secure RAG pipelines, agent registries, vector search, and model orchestration runtimes.</span>
+            <span className="text-stone-600 dark:text-stone-400">Designing secure RAG pipelines, agent registries, vector search, and model orchestration runtimes.</span>
           </div>
-          <div className="p-4 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <div className="p-4 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
             <span className="text-blue-500 font-bold block mb-1">03. CLOUD &amp; SECURITY INTEGRATION</span>
-            <span className="text-zinc-600 dark:text-zinc-400">Configuring enterprise IAM, private networking, data compliance, and automated MLOps pipelines.</span>
+            <span className="text-stone-600 dark:text-stone-400">Configuring enterprise IAM, private networking, data compliance, and automated MLOps pipelines.</span>
           </div>
-          <div className="p-4 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <div className="p-4 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
             <span className="text-purple-500 font-bold block mb-1">04. PRODUCTION DEPLOYMENT &amp; RESILIENCE</span>
-            <span className="text-zinc-600 dark:text-zinc-400">Ensuring low latency, high availability, telemetry, and fault-tolerant state persistence.</span>
+            <span className="text-stone-600 dark:text-stone-400">Ensuring low latency, high availability, telemetry, and fault-tolerant state persistence.</span>
           </div>
         </div>
       </section>
 
       {/* SECTION 4: Connecting the Micro to the Macro */}
       <section id="connecting-micro-macro" className="space-y-6">
-        <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <span className="font-mono text-sm text-primary font-bold">04.</span>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+        <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+          <span className="font-mono text-sm text-primary dark:text-primary-light font-bold">04.</span>
+          <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
             Connecting the Micro to the Macro
           </h2>
         </div>
 
         <p>
-          In my <Link href="/blog/is-ai-engineering-just-api-plumbing" className="text-primary hover:underline font-semibold">previous blog post on AI Engineering</Link>, I explored the <strong>Micro / Systems level</strong>: demonstrating why agent runtimes, dynamic semantic control flow, and deterministic state management are where real systems engineering lives.
+          In my <Link href="/blog/is-ai-engineering-just-api-plumbing" className="text-primary dark:text-primary-light hover:underline font-semibold">previous blog post on AI Engineering</Link>, I explored the <strong>Micro / Systems level</strong>: demonstrating why agent runtimes, dynamic semantic control flow, and deterministic state management are where real systems engineering lives.
         </p>
 
         <p>
@@ -654,44 +646,44 @@ function LearningAiContent() {
         </p>
 
         {/* 3-Tier Enterprise Stack */}
-        <div className="p-6 bg-zinc-100/80 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-4 my-6">
+        <div className="p-6 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800 space-y-4 my-6">
           <div className="flex items-start gap-4">
-            <div className="h-8 w-8 rounded bg-primary/10 border border-primary text-primary font-mono text-sm font-bold flex items-center justify-center shrink-0">
+            <div className="h-8 w-8 rounded bg-primary/10 border border-primary text-primary dark:text-primary-light font-mono text-sm font-bold flex items-center justify-center shrink-0">
               01
             </div>
             <div>
-              <h4 className="font-display font-bold text-base text-zinc-900 dark:text-zinc-100 mb-1">
+              <h4 className="font-display font-bold text-base text-stone-900 dark:text-stone-100 mb-1">
                 The AI Layer (Modeling &amp; Intelligence)
               </h4>
-              <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
+              <p className="text-xs font-mono text-stone-600 dark:text-stone-400">
                 Grounding models in foundational mathematics (Transformers, embeddings, vector indexing, fine-tuning, and semantic evaluation).
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-4 border-t border-zinc-200 dark:border-zinc-800 pt-4">
+          <div className="flex items-start gap-4 border-t border-stone-200 dark:border-stone-800 pt-4">
             <div className="h-8 w-8 rounded bg-emerald-500/10 border border-emerald-500 text-emerald-500 font-mono text-sm font-bold flex items-center justify-center shrink-0">
               02
             </div>
             <div>
-              <h4 className="font-display font-bold text-base text-zinc-900 dark:text-zinc-100 mb-1">
+              <h4 className="font-display font-bold text-base text-stone-900 dark:text-stone-100 mb-1">
                 The Application Layer (Software Engineering Discipline)
               </h4>
-              <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
+              <p className="text-xs font-mono text-stone-600 dark:text-stone-400">
                 Designing type-safe REST APIs, microservices, background job workers, and database schemas using Java, Python, and SQL.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-4 border-t border-zinc-200 dark:border-zinc-800 pt-4">
+          <div className="flex items-start gap-4 border-t border-stone-200 dark:border-stone-800 pt-4">
             <div className="h-8 w-8 rounded bg-blue-500/10 border border-blue-500 text-blue-500 font-mono text-sm font-bold flex items-center justify-center shrink-0">
               03
             </div>
             <div>
-              <h4 className="font-display font-bold text-base text-zinc-900 dark:text-zinc-100 mb-1">
+              <h4 className="font-display font-bold text-base text-stone-900 dark:text-stone-100 mb-1">
                 The Cloud &amp; Governance Layer (Enterprise Infrastructure)
               </h4>
-              <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
+              <p className="text-xs font-mono text-stone-600 dark:text-stone-400">
                 Provisioning scalable cloud compute (Azure), identity and access management (IAM), data lake security, telemetry, and automated MLOps.
               </p>
             </div>
@@ -705,9 +697,9 @@ function LearningAiContent() {
 
       {/* SECTION 5: My Trajectory */}
       <section id="career-trajectory" className="space-y-6">
-        <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <span className="font-mono text-sm text-primary font-bold">05.</span>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+        <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+          <span className="font-mono text-sm text-primary dark:text-primary-light font-bold">05.</span>
+          <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
             My Trajectory: The Deliberate Bridge
           </h2>
         </div>
@@ -725,16 +717,16 @@ function LearningAiContent() {
         </p>
 
         {/* Trajectory Blueprint Card */}
-        <div className="p-8 bg-zinc-900 text-zinc-100 border border-primary/40 my-8 shadow-2xl space-y-6">
-          <div className="flex items-center gap-3 border-b border-zinc-800 pb-4">
-            <span className="material-icons text-primary text-xl">timeline</span>
-            <h3 className="font-mono text-sm font-bold text-primary tracking-wider uppercase m-0">
-              STRATEGIC_TRAJECTORY // CAREER_ROADMAP
+        <div className="p-8 rounded-2xl bg-subtle-light dark:bg-surface-dark text-stone-900 dark:text-stone-100 border border-stone-200 dark:border-stone-800 my-8 shadow-sm space-y-6">
+          <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-4">
+            <span className="material-icons text-primary dark:text-primary dark:text-primary-light-light text-xl">timeline</span>
+            <h3 className="text-xs font-semibold text-primary dark:text-primary dark:text-primary-light-light tracking-wider uppercase m-0">
+              Career Trajectory Roadmap
             </h3>
           </div>
 
-          <div className="font-mono text-xs sm:text-sm text-zinc-300 overflow-x-auto py-2">
-            <pre className="text-zinc-200 leading-relaxed">
+          <div className="rounded-xl bg-[#141413] border border-stone-800 p-4 font-mono text-xs sm:text-sm text-stone-200 overflow-x-auto">
+            <pre className="leading-relaxed">
 {`  [ CURRENT BASE ]                [ IMMEDIATE IDENTITY ]                [ LONG-TERM VISION ]
   Software Engineer      ───▶          AI Engineer             ───▶     AI Solution Architect
   (Java, APIs, DBs)             (AIO 2026 + Production AI)              (Cloud, Enterprise & Systems)`}
@@ -742,27 +734,27 @@ function LearningAiContent() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="p-4 bg-zinc-950 border border-zinc-800">
-              <div className="font-mono text-[10px] text-zinc-400 font-bold mb-1">STAGE 1: THE CORE</div>
-              <div className="font-bold text-sm text-white mb-2">Software Engineering</div>
-              <p className="text-xs font-mono text-zinc-400">
+            <div className="p-4 rounded-xl bg-surface-light dark:bg-canvas-dark border border-stone-200 dark:border-stone-800">
+              <div className="text-[11px] text-stone-500 dark:text-stone-400 font-semibold mb-1">Stage 1 · Core</div>
+              <div className="font-semibold text-sm text-stone-900 dark:text-stone-100 mb-2">Software Engineering</div>
+              <p className="text-xs text-stone-600 dark:text-stone-400">
                 Backend architecture, clean API contracts, database persistence, and high-throughput reliability.
               </p>
             </div>
 
-            <div className="p-4 bg-zinc-950 border border-primary/60">
-              <div className="font-mono text-[10px] text-primary font-bold mb-1">STAGE 2: THE EXPANSION</div>
-              <div className="font-bold text-sm text-white mb-2">AI Systems &amp; AIO 2026</div>
-              <p className="text-xs font-mono text-zinc-400">
+            <div className="p-4 rounded-xl bg-surface-light dark:bg-canvas-dark border border-primary/50 dark:border-primary-light/40">
+              <div className="text-[11px] text-primary dark:text-primary dark:text-primary-light-light font-semibold mb-1">Stage 2 · Expansion</div>
+              <div className="font-semibold text-sm text-stone-900 dark:text-stone-100 mb-2">AI Systems &amp; AIO 2026</div>
+              <p className="text-xs text-stone-600 dark:text-stone-400">
                 Broad AI/ML depth: Classical ML, Deep Learning, CV, NLP, Transformers, and type-safe agent runtimes.
               </p>
             </div>
 
-            <div className="p-4 bg-zinc-950 border border-zinc-800">
-              <div className="font-mono text-[10px] text-emerald-400 font-bold mb-1">STAGE 3: THE SYNTHESIS</div>
-              <div className="font-bold text-sm text-white mb-2">Enterprise Cloud &amp; Solution Design</div>
-              <p className="text-xs font-mono text-zinc-400">
-                Mastering Azure cloud architecture, enterprise governance, and scalable end-to-end AI integration.
+            <div className="p-4 rounded-xl bg-surface-light dark:bg-canvas-dark border border-stone-200 dark:border-stone-800">
+              <div className="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold mb-1">Stage 3 · Synthesis</div>
+              <div className="font-semibold text-sm text-stone-900 dark:text-stone-100 mb-2">Enterprise Cloud &amp; Solution Design</div>
+              <p className="text-xs text-stone-600 dark:text-stone-400">
+                Cloud architecture, enterprise governance, and scalable end-to-end AI integration.
               </p>
             </div>
           </div>
@@ -772,7 +764,7 @@ function LearningAiContent() {
           I am building myself into an engineer who can sit across the entire value chain: someone who understands the business problem, architects the cloud infrastructure, comprehends the deep learning mechanics under the hood, and writes the production code that brings the system to life.
         </p>
 
-        <p className="pt-4 font-display italic text-zinc-600 dark:text-zinc-400 text-lg leading-relaxed">
+        <p className="pt-4 font-display italic text-stone-600 dark:text-stone-400 text-lg leading-relaxed">
           This isn&apos;t the end of my learning journey. It is the moment where I finally understand exactly where the journey is going.
         </p>
       </section>
@@ -785,9 +777,9 @@ function DetectiveVsBlacksmithContent() {
     <>
       {/* SECTION 1: The "It's All Just Coding" Illusion */}
       <section id="its-all-just-coding-illusion" className="space-y-6">
-        <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <span className="font-mono text-sm text-primary font-bold">01.</span>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+        <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+          <span className="font-mono text-sm text-primary dark:text-primary-light font-bold">01.</span>
+          <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
             The &quot;It&apos;s All Just Coding&quot; Illusion
           </h2>
         </div>
@@ -804,7 +796,7 @@ function DetectiveVsBlacksmithContent() {
           Because everyone uses a computer and everyone writes code, society treats technical careers as a single, homogenous blob called <em>&quot;Tech.&quot;</em> If you know Python, you are assumed to be an AI practitioner. If you write SQL queries, you are labeled a Data Scientist. If you configure a cloud server, you are expected to train a neural network.
         </p>
 
-        <blockquote className="border-l-4 border-primary pl-6 py-3 italic font-display text-xl text-zinc-700 dark:text-zinc-300 my-6 bg-primary/5">
+        <blockquote className="border-l-4 border-primary pl-6 py-3 italic font-display text-xl text-stone-700 dark:text-stone-300 my-6 bg-primary/5">
           &ldquo;Conflating Data Science with Artificial Intelligence is like confusing a cardiologist with an aerospace mechanical engineer simply because both work with valves, pumps, and fluid dynamics.&rdquo;
         </blockquote>
 
@@ -813,15 +805,15 @@ function DetectiveVsBlacksmithContent() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 font-mono text-xs">
-          <div className="p-4 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-            <span className="text-primary font-bold block mb-1">DATA SCIENCE JD // THE OPEN DOOR</span>
-            <span className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <div className="p-4 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
+            <span className="text-primary dark:text-primary-light font-bold block mb-1">DATA SCIENCE JD // THE OPEN DOOR</span>
+            <span className="text-stone-600 dark:text-stone-400 leading-relaxed">
               Actively welcomes candidates from Economics, Bioinformatics, Statistics, Finance, or Social Sciences. Why? Because domain expertise and business context represent half the battle - the statistical models are tools to explain the real world.
             </span>
           </div>
-          <div className="p-4 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <div className="p-4 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
             <span className="text-emerald-500 font-bold block mb-1">ARTIFICIAL INTELLIGENCE JD // THE ENGINEERING GATE</span>
-            <span className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <span className="text-stone-600 dark:text-stone-400 leading-relaxed">
               Strictly demands Computer Science and IT systems engineering foundations: data structures, distributed computing, GPU memory limits, CUDA, Linux, low-latency API integration, and algorithmic optimization.
             </span>
           </div>
@@ -832,15 +824,15 @@ function DetectiveVsBlacksmithContent() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 font-mono text-xs">
-          <div className="p-4 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <div className="p-4 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
             <span className="text-amber-500 font-bold block mb-1">TRAP 01 // THE MISMATCHED PURIST</span>
-            <span className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <span className="text-stone-600 dark:text-stone-400 leading-relaxed">
               The math and systems purist who dreams of optimizing custom CUDA kernels and memory architectures, but ends up spending six months wrangling dirty CSVs to explain quarterly marketing churn.
             </span>
           </div>
-          <div className="p-4 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <div className="p-4 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
             <span className="text-blue-500 font-bold block mb-1">TRAP 02 // THE OVERWHELMED ANALYST</span>
-            <span className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <span className="text-stone-600 dark:text-stone-400 leading-relaxed">
               The inquisitive domain analyst who wants to discover clinical disease patterns, but gets paralyzed by distributed consensus protocols, compiler IR lowering, and GPU memory saturation.
             </span>
           </div>
@@ -850,7 +842,7 @@ function DetectiveVsBlacksmithContent() {
           These disciplines do not exist on a single linear hierarchy of difficulty or prestige. They represent two entirely perpendicular directions of human intellect:
         </p>
 
-        <ul className="list-disc list-inside space-y-2 text-zinc-700 dark:text-zinc-300 font-sans">
+        <ul className="list-disc list-inside space-y-2 text-stone-700 dark:text-stone-300 font-sans">
           <li>
             <strong>Horizontal Application (Data Science):</strong> Thinking in <em>width</em>. Borrowing data from external domains to investigate, explain, and optimize real-world human and physical phenomena.
           </li>
@@ -862,9 +854,9 @@ function DetectiveVsBlacksmithContent() {
 
       {/* SECTION 2: Data Science (DS) - The "Horizontal" Detective */}
       <section id="horizontal-detective" className="space-y-6">
-        <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <span className="font-mono text-sm text-primary font-bold">02.</span>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+        <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+          <span className="font-mono text-sm text-primary dark:text-primary-light font-bold">02.</span>
+          <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
             Data Science (DS): The &quot;Horizontal&quot; Detective
           </h2>
         </div>
@@ -881,7 +873,7 @@ function DetectiveVsBlacksmithContent() {
           Data does not spontaneously generate inside a computer science lab. Data belongs to oncology wards (histopathology scans and patient vitals), commercial banks (credit card authorization logs and loan defaults), maritime logistics networks (AIS container telemetry), or e-commerce platforms (clickstreams and abandonment rates). Without an external host industry, Data Science has no native subject matter.
         </p>
 
-        <blockquote className="border-l-4 border-primary pl-6 py-3 italic font-display text-xl text-zinc-700 dark:text-zinc-300 my-6 bg-primary/5">
+        <blockquote className="border-l-4 border-primary pl-6 py-3 italic font-display text-xl text-stone-700 dark:text-stone-300 my-6 bg-primary/5">
           &ldquo;A data scientist is not a machine builder; they are a detective. They pick up established magnifying glasses - statistical inference, regression curves, survival models, XGBoost, clustering - and step into another industry&apos;s messy crime scene to solve an urgent mystery.&rdquo;
         </blockquote>
 
@@ -890,33 +882,33 @@ function DetectiveVsBlacksmithContent() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
-          <div className="p-4 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-            <span className="font-mono text-xs text-primary font-bold block mb-1">CASE 01 // HEALTHCARE</span>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-mono">
+          <div className="p-4 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
+            <span className="font-mono text-xs text-primary dark:text-primary-light font-bold block mb-1">CASE 01 // HEALTHCARE</span>
+            <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed font-mono">
               &ldquo;Which genomic alterations and patient co-morbidities correlate with resistance to targeted immunotherapy in triple-negative breast cancer?&rdquo;
             </p>
           </div>
-          <div className="p-4 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <div className="p-4 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
             <span className="font-mono text-xs text-emerald-500 font-bold block mb-1">CASE 02 // FINTECH</span>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-mono">
+            <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed font-mono">
               &ldquo;How can we distinguish legitimate cross-border remittances from multi-hop smurfing rings designed to evade anti-money-laundering filters?&rdquo;
             </p>
           </div>
-          <div className="p-4 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <div className="p-4 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
             <span className="font-mono text-xs text-blue-500 font-bold block mb-1">CASE 03 // SUPPLY CHAIN</span>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-mono">
+            <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed font-mono">
               &ldquo;At what weather threshold and port congestion index do vessel reroutings yield lower demurrage penalties than waiting at anchor?&rdquo;
             </p>
           </div>
-          <div className="p-4 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <div className="p-4 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
             <span className="font-mono text-xs text-purple-500 font-bold block mb-1">CASE 04 // PRODUCT</span>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-mono">
+            <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed font-mono">
               &ldquo;Why did user retention decline 18% among cohort B after the onboarding UI redesign, and is the effect confounded by platform acquisition channel?&rdquo;
             </p>
           </div>
         </div>
 
-        <h3 className="text-xl font-display font-bold text-zinc-900 dark:text-zinc-100 mt-8 mb-4">
+        <h3 className="text-xl font-display font-bold text-stone-900 dark:text-stone-100 mt-8 mb-4">
           Why Data Science Welcomes Non-CS Majors
         </h3>
 
@@ -929,46 +921,46 @@ function DetectiveVsBlacksmithContent() {
         </p>
 
         {/* Detective Investigation Card */}
-        <div className="p-6 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 my-8 shadow-sm">
-          <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3 mb-4">
-            <div className="flex items-center gap-2 font-mono text-xs text-primary font-bold tracking-wider uppercase">
+        <div className="p-6 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800 my-8 shadow-sm">
+          <div className="flex items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-3 mb-4">
+            <div className="flex items-center gap-2 font-mono text-xs text-primary dark:text-primary-light font-bold tracking-wider uppercase">
               <span className="material-icons text-sm">manage_search</span>
               <span>DOSSIER // THE_DETECTIVE_STACK</span>
             </div>
-            <span className="font-mono text-[10px] text-zinc-500 uppercase">Cross-Domain Investigation</span>
+            <span className="font-mono text-[10px] text-stone-500 uppercase">Cross-Domain Investigation</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <div className="p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
-              <span className="font-mono text-[10px] text-primary font-bold block mb-1">50% DOMAIN INTUITION</span>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400">
+            <div className="p-3 bg-surface-light dark:bg-canvas-dark rounded-xl border border-stone-200 dark:border-stone-800">
+              <span className="font-mono text-[10px] text-primary dark:text-primary-light font-bold block mb-1">50% DOMAIN INTUITION</span>
+              <p className="text-xs text-stone-600 dark:text-stone-400">
                 Understanding industry mechanics, regulatory constraints, business drivers, and human behavior.
               </p>
             </div>
-            <div className="p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+            <div className="p-3 bg-surface-light dark:bg-canvas-dark rounded-xl border border-stone-200 dark:border-stone-800">
               <span className="font-mono text-[10px] text-emerald-500 font-bold block mb-1">30% STATISTICAL INFERENCE</span>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400">
+              <p className="text-xs text-stone-600 dark:text-stone-400">
                 Hypothesis testing, bias correction, confounding variable isolation, and causal modeling.
               </p>
             </div>
-            <div className="p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+            <div className="p-3 bg-surface-light dark:bg-canvas-dark rounded-xl border border-stone-200 dark:border-stone-800">
               <span className="font-mono text-[10px] text-blue-500 font-bold block mb-1">20% TOOLING &amp; SCRIPTING</span>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400">
+              <p className="text-xs text-stone-600 dark:text-stone-400">
                 Python/R, pandas, scikit-learn, SQL, visualization dashboards, and pipeline orchestration.
               </p>
             </div>
           </div>
 
-          <div className="border border-zinc-800 bg-zinc-950 font-mono text-xs">
-            <div className="flex items-center gap-1.5 px-3 py-2 bg-zinc-900/90 border-b border-zinc-800">
-              <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-              <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-              <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-              <span className="ml-2 text-[10px] text-zinc-400">detective_investigation.py</span>
+          <div className="rounded-xl overflow-hidden border border-stone-800 bg-[#141413] font-mono text-xs">
+            <div className="flex items-center gap-1.5 px-3 py-2 bg-[#1c1b19] border-b border-stone-800">
+              <span className="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+              <span className="ml-2 text-[10px] text-stone-400">detective_investigation.py</span>
             </div>
-            <pre className="p-4 text-zinc-300 overflow-x-auto whitespace-pre leading-relaxed font-mono text-[11px]">
-              <span className="text-zinc-500"># Solving the mystery: Is churn caused by pricing or app latency?</span>{'\n'}
-              <span className="text-primary font-semibold">import</span> statsmodels.formula.api <span className="text-primary font-semibold">as</span> smf{'\n'}
+            <pre className="p-4 text-stone-300 overflow-x-auto whitespace-pre leading-relaxed font-mono text-[11px]">
+              <span className="text-stone-500"># Solving the mystery: Is churn caused by pricing or app latency?</span>{'\n'}
+              <span className="text-teal-400 font-semibold">import</span> statsmodels.formula.api <span className="text-teal-400 font-semibold">as</span> smf{'\n'}
               model = smf.logit(<span className="text-amber-300">&quot;churn ~ p95_latency_ms + C(plan_tier) + account_age_months&quot;</span>, data=df).fit(){'\n'}
               <span className="text-emerald-400"># Testing for confounding causal interaction</span>{'\n'}
               odds_ratio = np.exp(model.params[<span className="text-amber-300">&apos;p95_latency_ms&apos;</span>]){'\n'}
@@ -980,9 +972,9 @@ function DetectiveVsBlacksmithContent() {
 
       {/* SECTION 3: Artificial Intelligence (AI) - The "Vertical" Blacksmith */}
       <section id="vertical-blacksmiths" className="space-y-6">
-        <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <span className="font-mono text-sm text-primary font-bold">03.</span>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+        <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+          <span className="font-mono text-sm text-primary dark:text-primary-light font-bold">03.</span>
+          <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
             Artificial Intelligence (AI): The &quot;Vertical&quot; Blacksmith
           </h2>
         </div>
@@ -999,7 +991,7 @@ function DetectiveVsBlacksmithContent() {
           And here is the critical distinction: <strong>an AI practitioner cannot forge anything without standing firmly on Computer Science and Information Technology.</strong>
         </p>
 
-        <blockquote className="border-l-4 border-primary pl-6 py-3 italic font-display text-xl text-zinc-700 dark:text-zinc-300 my-6 bg-primary/5">
+        <blockquote className="border-l-4 border-primary pl-6 py-3 italic font-display text-xl text-stone-700 dark:text-stone-300 my-6 bg-primary/5">
           &ldquo;Artificial Intelligence is the blacksmith at the forge, using the anvil of Computer Science and the infrastructure of IT to hammer out a lighter, faster, sharper, and more capable cognitive engine. Downstream, whether that engine powers medical diagnostics or financial security is an application detail. The AI engineer&apos;s passion is the metallurgy of machine intelligence.&rdquo;
         </blockquote>
 
@@ -1011,25 +1003,25 @@ function DetectiveVsBlacksmithContent() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
           
           {/* Column 1: AI */}
-          <div className="p-6 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between shadow-sm">
+          <div className="p-6 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800 flex flex-col justify-between shadow-sm">
             <div>
-              <div className="flex items-center justify-between mb-3 border-b border-zinc-200 dark:border-zinc-800 pb-2">
-                <span className="font-mono text-xs text-primary font-bold tracking-wider uppercase">
+              <div className="flex items-center justify-between mb-3 border-b border-stone-200 dark:border-stone-800 pb-2">
+                <span className="font-mono text-xs text-primary dark:text-primary-light font-bold tracking-wider uppercase">
                   [ Algorithmic Tier ]
                 </span>
-                <span className="font-mono text-[10px] text-zinc-500">AI / ML</span>
+                <span className="font-mono text-[10px] text-stone-500">AI / ML</span>
               </div>
-              <h3 className="font-display font-bold text-lg text-zinc-900 dark:text-zinc-100 mb-2">
+              <h3 className="font-display font-bold text-lg text-stone-900 dark:text-stone-100 mb-2">
                 The Brain Designer
               </h3>
-              <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-4">
+              <p className="text-xs font-mono text-stone-500 dark:text-stone-400 mb-4">
                 Artificial Intelligence &amp; Deep Learning
               </p>
-              <div className="p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 font-mono text-xs text-zinc-700 dark:text-zinc-300 mb-4">
+              <div className="p-3 bg-surface-light dark:bg-canvas-dark rounded-xl border border-stone-200 dark:border-stone-800 font-mono text-xs text-stone-700 dark:text-stone-300 mb-4">
                 <strong>Core Obsession:</strong><br />
                 &ldquo;How do we make the model reason and converge faster with less compute?&rdquo;
               </div>
-              <ul className="text-xs text-zinc-600 dark:text-zinc-400 space-y-1.5 list-disc list-inside font-sans">
+              <ul className="text-xs text-stone-600 dark:text-stone-400 space-y-1.5 list-disc list-inside font-sans">
                 <li>Linear attention architectures ($O(N)$ vs $O(N^2)$)</li>
                 <li>KV-cache memory compression</li>
                 <li>Post-training alignment (DPO, PPO, GRPO)</li>
@@ -1040,28 +1032,28 @@ function DetectiveVsBlacksmithContent() {
           </div>
 
           {/* Column 2: CS */}
-          <div className="p-6 bg-zinc-100 dark:bg-zinc-900 border-2 border-primary flex flex-col justify-between relative shadow-md">
+          <div className="p-6 bg-subtle-light dark:bg-surface-dark rounded-2xl border-2 border-primary flex flex-col justify-between relative shadow-md">
             <div className="absolute -top-3 right-4 px-2 py-0.5 bg-primary text-white font-mono text-[10px] uppercase font-bold tracking-wider">
               Foundation
             </div>
             <div>
-              <div className="flex items-center justify-between mb-3 border-b border-zinc-200 dark:border-zinc-800 pb-2">
-                <span className="font-mono text-xs text-primary font-bold tracking-wider uppercase">
+              <div className="flex items-center justify-between mb-3 border-b border-stone-200 dark:border-stone-800 pb-2">
+                <span className="font-mono text-xs text-primary dark:text-primary-light font-bold tracking-wider uppercase">
                   [ Foundations Tier ]
                 </span>
-                <span className="font-mono text-[10px] text-zinc-500">CS Core</span>
+                <span className="font-mono text-[10px] text-stone-500">CS Core</span>
               </div>
-              <h3 className="font-display font-bold text-lg text-zinc-900 dark:text-zinc-100 mb-2">
+              <h3 className="font-display font-bold text-lg text-stone-900 dark:text-stone-100 mb-2">
                 The Master Architect
               </h3>
-              <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-4">
+              <p className="text-xs font-mono text-stone-500 dark:text-stone-400 mb-4">
                 Computer Science &amp; Systems Engineering
               </p>
-              <div className="p-3 bg-primary/5 border border-primary/20 font-mono text-xs text-zinc-700 dark:text-zinc-300 mb-4">
+              <div className="p-3 bg-primary/5 border border-primary/20 font-mono text-xs text-stone-700 dark:text-stone-300 mb-4">
                 <strong>Core Obsession:</strong><br />
                 &ldquo;How do we structure computation to extract theoretical limits from silicon?&rdquo;
               </div>
-              <ul className="text-xs text-zinc-600 dark:text-zinc-400 space-y-1.5 list-disc list-inside font-sans">
+              <ul className="text-xs text-stone-600 dark:text-stone-400 space-y-1.5 list-disc list-inside font-sans">
                 <li>Compilers &amp; intermediate representations (LLVM)</li>
                 <li>Distributed consensus protocols (Raft, Paxos)</li>
                 <li>Memory hierarchies &amp; cache line coherence</li>
@@ -1072,25 +1064,25 @@ function DetectiveVsBlacksmithContent() {
           </div>
 
           {/* Column 3: IT */}
-          <div className="p-6 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between shadow-sm">
+          <div className="p-6 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800 flex flex-col justify-between shadow-sm">
             <div>
-              <div className="flex items-center justify-between mb-3 border-b border-zinc-200 dark:border-zinc-800 pb-2">
+              <div className="flex items-center justify-between mb-3 border-b border-stone-200 dark:border-stone-800 pb-2">
                 <span className="font-mono text-xs text-blue-500 font-bold tracking-wider uppercase">
                   [ Infrastructure Tier ]
                 </span>
-                <span className="font-mono text-[10px] text-zinc-500">IT / Cloud</span>
+                <span className="font-mono text-[10px] text-stone-500">IT / Cloud</span>
               </div>
-              <h3 className="font-display font-bold text-lg text-zinc-900 dark:text-zinc-100 mb-2">
+              <h3 className="font-display font-bold text-lg text-stone-900 dark:text-stone-100 mb-2">
                 The Fortress &amp; Highway Builder
               </h3>
-              <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-4">
+              <p className="text-xs font-mono text-stone-500 dark:text-stone-400 mb-4">
                 Information Technology &amp; Cloud Infrastructure
               </p>
-              <div className="p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 font-mono text-xs text-zinc-700 dark:text-zinc-300 mb-4">
+              <div className="p-3 bg-surface-light dark:bg-canvas-dark rounded-xl border border-stone-200 dark:border-stone-800 font-mono text-xs text-stone-700 dark:text-stone-300 mb-4">
                 <strong>Core Obsession:</strong><br />
                 &ldquo;How do we ensure global systems remain secure, fault-tolerant, and low-latency?&rdquo;
               </div>
-              <ul className="text-xs text-zinc-600 dark:text-zinc-400 space-y-1.5 list-disc list-inside font-sans">
+              <ul className="text-xs text-stone-600 dark:text-stone-400 space-y-1.5 list-disc list-inside font-sans">
                 <li>Multi-region cloud backbones (AWS/Azure)</li>
                 <li>Zero-trust networking &amp; post-quantum crypto</li>
                 <li>Kubernetes orchestration &amp; service meshes</li>
@@ -1103,20 +1095,20 @@ function DetectiveVsBlacksmithContent() {
         </div>
 
         {/* Blacksmith Code Snippet */}
-        <div className="border border-zinc-800 bg-zinc-950 font-mono text-xs my-6">
-          <div className="flex items-center gap-1.5 px-3 py-2 bg-zinc-900/90 border-b border-zinc-800">
-            <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-            <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-            <span className="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-            <span className="ml-2 text-[10px] text-zinc-400">blacksmith_kernel.cu</span>
+        <div className="rounded-xl overflow-hidden border border-stone-800 bg-[#141413] font-mono text-xs my-6">
+          <div className="flex items-center gap-1.5 px-3 py-2 bg-[#1c1b19] border-b border-stone-800">
+            <span className="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+            <span className="ml-2 text-[10px] text-stone-400">blacksmith_kernel.cu</span>
           </div>
-          <pre className="p-4 text-zinc-300 overflow-x-auto whitespace-pre leading-relaxed font-mono text-[11px]">
-            <span className="text-zinc-500">{'// Forging the engine: Fused FlashAttention CUDA kernel'}</span>{'\n'}
-            <span className="text-primary">__global__ void</span> <span className="text-emerald-400">flash_attn_kernel</span>(<span className="text-primary">const half</span>* __restrict__ Q, ...){'{'}{'\n'}
-            {'    '}<span className="text-zinc-500">{'// Tiling shared memory to bypass slow GPU HBM bandwidth'}</span>{'\n'}
-            {'    '}<span className="text-primary">__shared__ half</span> s_Q[TILE_SIZE][HEAD_DIM];{'\n'}
-            {'    '}<span className="text-primary">__shared__ half</span> s_K[TILE_SIZE][HEAD_DIM];{'\n'}
-            {'    '}__syncthreads(); <span className="text-zinc-500">{'// Hardware-level warp synchronization'}</span>{'\n'}
+          <pre className="p-4 text-stone-300 overflow-x-auto whitespace-pre leading-relaxed font-mono text-[11px]">
+            <span className="text-stone-500">{'// Forging the engine: Fused FlashAttention CUDA kernel'}</span>{'\n'}
+            <span className="text-teal-400">__global__ void</span> <span className="text-emerald-400">flash_attn_kernel</span>(<span className="text-teal-400">const half</span>* __restrict__ Q, ...){'{'}{'\n'}
+            {'    '}<span className="text-stone-500">{'// Tiling shared memory to bypass slow GPU HBM bandwidth'}</span>{'\n'}
+            {'    '}<span className="text-teal-400">__shared__ half</span> s_Q[TILE_SIZE][HEAD_DIM];{'\n'}
+            {'    '}<span className="text-teal-400">__shared__ half</span> s_K[TILE_SIZE][HEAD_DIM];{'\n'}
+            {'    '}__syncthreads(); <span className="text-stone-500">{'// Hardware-level warp synchronization'}</span>{'\n'}
             {'}'}
           </pre>
         </div>
@@ -1124,9 +1116,9 @@ function DetectiveVsBlacksmithContent() {
 
       {/* SECTION 4: The At-A-Glance Comparison Matrix */}
       <section id="comparison-matrix" className="space-y-6">
-        <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <span className="font-mono text-sm text-primary font-bold">04.</span>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+        <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+          <span className="font-mono text-sm text-primary dark:text-primary-light font-bold">04.</span>
+          <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
             The Core Architectural Matrix: Detective vs. Blacksmith
           </h2>
         </div>
@@ -1136,100 +1128,100 @@ function DetectiveVsBlacksmithContent() {
         </p>
 
         {/* Responsive Comparison Table */}
-        <div className="overflow-x-auto my-8 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+        <div className="overflow-x-auto my-8 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-sm">
           <table className="w-full text-left font-mono text-xs border-collapse">
             <thead>
-              <tr className="bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100">
+              <tr className="bg-subtle-light dark:bg-surface-dark border-b border-stone-200 dark:border-stone-800 text-stone-900 dark:text-stone-100">
                 <th className="p-4 font-bold uppercase tracking-wider w-1/4">Dimension</th>
-                <th className="p-4 font-bold uppercase tracking-wider text-primary w-3/8 border-l border-zinc-200 dark:border-zinc-800">
+                <th className="p-4 font-bold uppercase tracking-wider text-primary dark:text-primary-light w-3/8 border-l border-stone-200 dark:border-stone-800">
                   Data Science (The Detective)
                 </th>
-                <th className="p-4 font-bold uppercase tracking-wider text-emerald-500 w-3/8 border-l border-zinc-200 dark:border-zinc-800">
+                <th className="p-4 font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 w-3/8 border-l border-stone-200 dark:border-stone-800">
                   Artificial Intelligence (The Blacksmith)
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 text-zinc-700 dark:text-zinc-300">
-              <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
-                <td className="p-4 font-bold text-zinc-900 dark:text-zinc-100 bg-zinc-50 dark:bg-zinc-900/30">
+            <tbody className="divide-y divide-stone-200 dark:divide-stone-800 text-stone-700 dark:text-stone-300">
+              <tr className="hover:bg-subtle-light/60 dark:hover:bg-subtle-dark/60 transition-colors">
+                <td className="p-4 font-bold text-stone-900 dark:text-stone-100 bg-subtle-light/50 dark:bg-subtle-dark/40">
                   Vector of Intellect
                 </td>
-                <td className="p-4 border-l border-zinc-200 dark:border-zinc-800">
+                <td className="p-4 border-l border-stone-200 dark:border-stone-800">
                   <strong>Horizontal (Cross-Domain):</strong> Applied inquiry. Exploring external industries (medicine, retail, finance).
                 </td>
-                <td className="p-4 border-l border-zinc-200 dark:border-zinc-800">
+                <td className="p-4 border-l border-stone-200 dark:border-stone-800">
                   <strong>Vertical (Inward/Upward):</strong> Core engineering. Pushing the boundary of models, algorithms, and infrastructure.
                 </td>
               </tr>
 
-              <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
-                <td className="p-4 font-bold text-zinc-900 dark:text-zinc-100 bg-zinc-50 dark:bg-zinc-900/30">
+              <tr className="hover:bg-subtle-light/60 dark:hover:bg-subtle-dark/60 transition-colors">
+                <td className="p-4 font-bold text-stone-900 dark:text-stone-100 bg-subtle-light/50 dark:bg-subtle-dark/40">
                   Primary Question
                 </td>
-                <td className="p-4 border-l border-zinc-200 dark:border-zinc-800 italic">
+                <td className="p-4 border-l border-stone-200 dark:border-stone-800 italic">
                   &ldquo;What does this data tell us about the real world, and what decision should we make?&rdquo;
                 </td>
-                <td className="p-4 border-l border-zinc-200 dark:border-zinc-800 italic">
+                <td className="p-4 border-l border-stone-200 dark:border-stone-800 italic">
                   &ldquo;How do we make the machine faster, smaller, more reliable, and mathematically sound?&rdquo;
                 </td>
               </tr>
 
-              <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
-                <td className="p-4 font-bold text-zinc-900 dark:text-zinc-100 bg-zinc-50 dark:bg-zinc-900/30">
+              <tr className="hover:bg-subtle-light/60 dark:hover:bg-subtle-dark/60 transition-colors">
+                <td className="p-4 font-bold text-stone-900 dark:text-stone-100 bg-subtle-light/50 dark:bg-subtle-dark/40">
                   Core Dependency
                 </td>
-                <td className="p-4 border-l border-zinc-200 dark:border-zinc-800">
+                <td className="p-4 border-l border-stone-200 dark:border-stone-800">
                   Deeply dependent on <strong>Domain Context</strong>. (Data is meaningless without understanding where it was born).
                 </td>
-                <td className="p-4 border-l border-zinc-200 dark:border-zinc-800">
+                <td className="p-4 border-l border-stone-200 dark:border-stone-800">
                   Deeply dependent on <strong>Computing Foundations</strong>. (Data structures, linear algebra, memory models, protocols).
                 </td>
               </tr>
 
-              <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
-                <td className="p-4 font-bold text-zinc-900 dark:text-zinc-100 bg-zinc-50 dark:bg-zinc-900/30">
+              <tr className="hover:bg-subtle-light/60 dark:hover:bg-subtle-dark/60 transition-colors">
+                <td className="p-4 font-bold text-stone-900 dark:text-stone-100 bg-subtle-light/50 dark:bg-subtle-dark/40">
                   Raw Material
                 </td>
-                <td className="p-4 border-l border-zinc-200 dark:border-zinc-800">
+                <td className="p-4 border-l border-stone-200 dark:border-stone-800">
                   Messy, biased real-world observations: hospital scans, credit logs, user clickstreams, survey responses.
                 </td>
-                <td className="p-4 border-l border-zinc-200 dark:border-zinc-800">
+                <td className="p-4 border-l border-stone-200 dark:border-stone-800">
                   Silicon primitives: GPU memory buffers, CPU registers, matrix tensors, network packets, compiler ASTs.
                 </td>
               </tr>
 
-              <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
-                <td className="p-4 font-bold text-zinc-900 dark:text-zinc-100 bg-zinc-50 dark:bg-zinc-900/30">
+              <tr className="hover:bg-subtle-light/60 dark:hover:bg-subtle-dark/60 transition-colors">
+                <td className="p-4 font-bold text-stone-900 dark:text-stone-100 bg-subtle-light/50 dark:bg-subtle-dark/40">
                   Fatal Failure Mode
                 </td>
-                <td className="p-4 border-l border-zinc-200 dark:border-zinc-800 text-amber-600 dark:text-amber-400">
+                <td className="p-4 border-l border-stone-200 dark:border-stone-800 text-amber-600 dark:text-amber-400">
                   P-hacking, survivorship bias, confusing correlation with causation, providing statistically correct answers to the wrong business problem.
                 </td>
-                <td className="p-4 border-l border-zinc-200 dark:border-zinc-800 text-amber-600 dark:text-amber-400">
+                <td className="p-4 border-l border-stone-200 dark:border-stone-800 text-amber-600 dark:text-amber-400">
                   Race conditions, memory leaks, gradient explosion, network partitioning, premature optimization of useless code.
                 </td>
               </tr>
 
-              <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
-                <td className="p-4 font-bold text-zinc-900 dark:text-zinc-100 bg-zinc-50 dark:bg-zinc-900/30">
+              <tr className="hover:bg-subtle-light/60 dark:hover:bg-subtle-dark/60 transition-colors">
+                <td className="p-4 font-bold text-stone-900 dark:text-stone-100 bg-subtle-light/50 dark:bg-subtle-dark/40">
                   Metric of Success
                 </td>
-                <td className="p-4 border-l border-zinc-200 dark:border-zinc-800">
+                <td className="p-4 border-l border-stone-200 dark:border-stone-800">
                   Decision quality, business ROI, reduced mortality rates, increased operational efficiency.
                 </td>
-                <td className="p-4 border-l border-zinc-200 dark:border-zinc-800">
+                <td className="p-4 border-l border-stone-200 dark:border-stone-800">
                   FLOPS efficiency, inference latency (p99), system uptime (99.999%), throughput, memory footprint.
                 </td>
               </tr>
 
-              <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
-                <td className="p-4 font-bold text-zinc-900 dark:text-zinc-100 bg-zinc-50 dark:bg-zinc-900/30">
+              <tr className="hover:bg-subtle-light/60 dark:hover:bg-subtle-dark/60 transition-colors">
+                <td className="p-4 font-bold text-stone-900 dark:text-stone-100 bg-subtle-light/50 dark:bg-subtle-dark/40">
                   Ideal Temperament
                 </td>
-                <td className="p-4 border-l border-zinc-200 dark:border-zinc-800">
+                <td className="p-4 border-l border-stone-200 dark:border-stone-800">
                   The Skeptical Investigator: curious about human behavior, comfortable with ambiguity, loves storytelling with evidence.
                 </td>
-                <td className="p-4 border-l border-zinc-200 dark:border-zinc-800">
+                <td className="p-4 border-l border-stone-200 dark:border-stone-800">
                   The Precision Craftsman: obsessed with elegance, hardware physics, deterministic correctness, and system performance.
                 </td>
               </tr>
@@ -1240,9 +1232,9 @@ function DetectiveVsBlacksmithContent() {
 
       {/* SECTION 5: The Symbiosis: Why Modern AI Demands Both */}
       <section id="symbiosis" className="space-y-6">
-        <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <span className="font-mono text-sm text-primary font-bold">05.</span>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+        <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+          <span className="font-mono text-sm text-primary dark:text-primary-light font-bold">05.</span>
+          <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
             The Symbiosis: Why Neither Survives Alone
           </h2>
         </div>
@@ -1256,36 +1248,36 @@ function DetectiveVsBlacksmithContent() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
-          <div className="p-6 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <div className="p-6 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
             <div className="flex items-center gap-2 font-mono text-xs text-amber-500 font-bold mb-2 uppercase">
               <span className="material-icons text-sm">warning</span>
               <span>THE LONELY BLACKSMITH</span>
             </div>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">
+            <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed font-sans">
               A blacksmith without detectives creates astonishingly fast engines that solve zero human needs. You spend two years training an ultra-efficient 100M-parameter language model with custom Triton kernels, only to realize the enterprise doesn&apos;t need a custom model - they needed a deterministic SQL rule engine with clean data governance.
             </p>
           </div>
 
-          <div className="p-6 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <div className="p-6 bg-subtle-light dark:bg-surface-dark rounded-2xl border border-stone-200 dark:border-stone-800">
             <div className="flex items-center gap-2 font-mono text-xs text-blue-500 font-bold mb-2 uppercase">
               <span className="material-icons text-sm">warning</span>
               <span>THE LONELY DETECTIVE</span>
             </div>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">
+            <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed font-sans">
               A detective without blacksmiths is left trying to investigate modern cybercrimes with a 19th-century magnifying glass. You formulate a brilliant statistical hypothesis to detect ICU sepsis, but your Jupyter Notebook runs out of RAM on 50,000 patient records because you have no understanding of streaming I/O or vector index pagination.
             </p>
           </div>
         </div>
 
         <p>
-          I have witnessed this symbiosis firsthand while preparing for the <a href="https://aichallenge.hochiminhcity.gov.vn/" target="_blank" rel="noopener noreferrer" className="text-primary underline hover:opacity-80 font-semibold">Ho Chi Minh City AI Challenge (HCMC AIC)</a> and building agentic systems.
+          I have witnessed this symbiosis firsthand while preparing for the <a href="https://aichallenge.hochiminhcity.gov.vn/" target="_blank" rel="noopener noreferrer" className="text-primary dark:text-primary-light underline hover:opacity-80 font-semibold">Ho Chi Minh City AI Challenge (HCMC AIC)</a> and building agentic systems.
         </p>
 
         <p>
           When you construct a competitive multi-modal retrieval system across thousands of hours of video keyframes:
         </p>
 
-        <ul className="list-disc list-inside space-y-2 text-zinc-700 dark:text-zinc-300 font-sans">
+        <ul className="list-disc list-inside space-y-2 text-stone-700 dark:text-stone-300 font-sans">
           <li>
             You need the <strong>Blacksmith</strong> to architect asynchronous tensor ingestion queues, write low-latency vector similarity search bindings, and manage GPU memory pools under extreme concurrency.
           </li>
@@ -1301,9 +1293,9 @@ function DetectiveVsBlacksmithContent() {
 
       {/* SECTION 6: Choosing Your Toolkit & Strategic Clarity */}
       <section id="choosing-toolkit" className="space-y-6">
-        <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <span className="font-mono text-sm text-primary font-bold">06.</span>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-zinc-100 m-0">
+        <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
+          <span className="font-mono text-sm text-primary dark:text-primary-light font-bold">06.</span>
+          <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 dark:text-stone-100 m-0">
             Strategic Clarity: Choosing Your Weapon
           </h2>
         </div>
@@ -1316,48 +1308,48 @@ function DetectiveVsBlacksmithContent() {
           Ask yourself a fundamental question about what sparks your intellectual curiosity:
         </p>
 
-        <blockquote className="border-l-4 border-primary pl-6 py-3 italic font-display text-xl text-zinc-700 dark:text-zinc-300 my-6 bg-primary/5">
+        <blockquote className="border-l-4 border-primary pl-6 py-3 italic font-display text-xl text-stone-700 dark:text-stone-300 my-6 bg-primary/5">
           &ldquo;Are you in love with the phenomenon, or are you in love with the machine?&rdquo;
         </blockquote>
 
         {/* Career Blueprint Card */}
-        <div className="p-8 bg-zinc-900 text-zinc-100 border border-primary/40 my-8 shadow-2xl space-y-6">
-          <div className="flex items-center gap-3 border-b border-zinc-800 pb-4">
-            <span className="material-icons text-primary text-xl">alt_route</span>
-            <h3 className="font-mono text-sm font-bold text-primary tracking-wider uppercase m-0">
-              STRATEGIC_FRAMEWORK // CHOOSING_YOUR_TOOLKIT
+        <div className="p-8 rounded-2xl bg-subtle-light dark:bg-surface-dark text-stone-900 dark:text-stone-100 border border-stone-200 dark:border-stone-800 my-8 shadow-sm space-y-6">
+          <div className="flex items-center gap-3 border-b border-stone-200 dark:border-stone-800 pb-4">
+            <span className="material-icons text-primary dark:text-primary dark:text-primary-light-light text-xl">alt_route</span>
+            <h3 className="text-xs font-semibold text-primary dark:text-primary dark:text-primary-light-light tracking-wider uppercase m-0">
+              Choosing Your Pathway
             </h3>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
-            <div className="p-5 bg-zinc-950 border border-zinc-800 flex flex-col justify-between">
+            <div className="p-5 rounded-xl bg-surface-light dark:bg-canvas-dark border border-stone-200 dark:border-stone-800 flex flex-col justify-between">
               <div>
-                <div className="font-mono text-xs text-primary font-bold mb-1">PATHWAY A: THE DETECTIVE</div>
-                <div className="font-bold text-base text-white mb-2">Choose Data Science If:</div>
-                <ul className="text-xs font-mono text-zinc-400 space-y-2 list-disc list-inside">
+                <div className="text-xs text-primary dark:text-primary dark:text-primary-light-light font-semibold mb-1">Pathway A · The Detective</div>
+                <div className="font-semibold text-base text-stone-900 dark:text-stone-100 mb-2">Choose Data Science If:</div>
+                <ul className="text-xs text-stone-600 dark:text-stone-400 space-y-2 list-disc list-inside">
                   <li>You love the real world: economics, medicine, biology, sociology, finance.</li>
                   <li>You get excited by uncovering patterns and explaining the &quot;why&quot; behind human decisions.</li>
                   <li>You enjoy translating messy, imperfect data into crisp strategic decisions for stakeholders.</li>
                   <li>You want a career where your domain intuition is as valuable as your code.</li>
                 </ul>
               </div>
-              <div className="mt-4 pt-3 border-t border-zinc-800/80 font-mono text-[11px] text-zinc-500">
+              <div className="mt-4 pt-3 border-t border-stone-200 dark:border-stone-800 font-mono text-[11px] text-stone-500">
                 Primary tools: Python, SQL, statsmodels, XGBoost, Tableau, R, causal inference.
               </div>
             </div>
 
-            <div className="p-5 bg-zinc-950 border border-zinc-800 flex flex-col justify-between">
+            <div className="p-5 rounded-xl bg-surface-light dark:bg-canvas-dark border border-stone-200 dark:border-stone-800 flex flex-col justify-between">
               <div>
-                <div className="font-mono text-xs text-emerald-400 font-bold mb-1">PATHWAY B: THE BLACKSMITH</div>
-                <div className="font-bold text-base text-white mb-2">Choose Artificial Intelligence If:</div>
-                <ul className="text-xs font-mono text-zinc-400 space-y-2 list-disc list-inside">
+                <div className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold mb-1">Pathway B · The Blacksmith</div>
+                <div className="font-semibold text-base text-stone-900 dark:text-stone-100 mb-2">Choose Artificial Intelligence If:</div>
+                <ul className="text-xs text-stone-600 dark:text-stone-400 space-y-2 list-disc list-inside">
                   <li>You love the mechanics of computing: algorithms, systems, compilers, networks.</li>
                   <li>You get excited by raw performance: latency reduction, FLOPS, memory efficiency.</li>
                   <li>You want to build the platforms, frameworks, and engines that other developers build on.</li>
                   <li>You want to advance the fundamental boundaries of artificial intelligence.</li>
                 </ul>
               </div>
-              <div className="mt-4 pt-3 border-t border-zinc-800/80 font-mono text-[11px] text-zinc-500">
+              <div className="mt-4 pt-3 border-t border-stone-200 dark:border-stone-800 font-mono text-[11px] text-stone-500">
                 Foundational tools: PyTorch, CUDA, C++, Rust, Go, Linux kernels, Docker, Kubernetes, cloud VPCs.
               </div>
             </div>
@@ -1372,7 +1364,7 @@ function DetectiveVsBlacksmithContent() {
           Yet as I dive deeper into machine learning and complex AI architectures, I have come to appreciate the instincts of the detective. The greatest engineers of the next decade will not be dogmatic purists locked in one corner of the forge or the crime scene. They will be the hybrid builders: engineers who possess the technical discipline to forge resilient systems, and the investigative intuition to solve problems that actually matter to humanity.
         </p>
 
-        <p className="pt-4 font-display italic text-zinc-600 dark:text-zinc-400 text-lg leading-relaxed">
+        <p className="pt-4 font-display italic text-stone-600 dark:text-stone-400 text-lg leading-relaxed">
           The blacksmiths build the sword. The detectives solve the mystery. Choose your craft with clarity - and master it with pride.
         </p>
       </section>

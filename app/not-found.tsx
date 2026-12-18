@@ -1,43 +1,37 @@
 import Link from 'next/link';
+import Navigation from './components/Navigation';
+import Footer from './components/Footer';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex items-center justify-center p-4">
-      <div className="max-w-2xl w-full border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 md:p-12 relative overflow-hidden">
-        {/* Decorative corner markers */}
-        <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary -translate-x-1 -translate-y-1"></div>
-        <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary translate-x-1 -translate-y-1"></div>
-        <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary -translate-x-1 translate-y-1"></div>
-        <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary translate-x-1 translate-y-1"></div>
+    <div className="min-h-screen bg-canvas-light dark:bg-canvas-dark flex flex-col justify-between transition-colors duration-300">
+      <Navigation />
 
-        <div className="space-y-6">
-          <div className="inline-block px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">
-            <span className="font-mono text-xs font-bold tracking-widest text-primary uppercase">
-              Error_404
-            </span>
-          </div>
-          
-          <h1 className="text-5xl md:text-7xl font-display font-medium text-zinc-900 dark:text-zinc-100 tracking-tight leading-[1.1]">
-            <span className="text-primary italic">Null</span> Reference Exception
+      <main className="flex-grow flex items-center justify-center px-4 pt-28 pb-20">
+        <div className="max-w-xl w-full rounded-2xl border border-stone-200 dark:border-stone-800 bg-surface-light dark:bg-surface-dark p-8 md:p-12 shadow-sm text-center">
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary dark:text-primary-light mb-3">
+            404 · Not Found
+          </p>
+
+          <h1 className="text-4xl md:text-5xl font-display font-medium text-stone-900 dark:text-stone-100 tracking-tight mb-4">
+            Page not found
           </h1>
-          
-          <div className="border-l-4 border-zinc-300 dark:border-zinc-700 pl-4 py-2 my-8">
-            <p className="text-lg font-mono text-zinc-600 dark:text-zinc-400">
-              {/* SYSTEM.LOG */}
-              The requested routing pointer could not be resolved. <br />
-              Target memory block may have been deallocated.
-            </p>
-          </div>
-          
-          <Link 
+
+          <p className="text-base text-stone-600 dark:text-stone-400 leading-relaxed mb-8">
+            The page you are looking for may have been moved, renamed, or removed.
+          </p>
+
+          <Link
             href="/"
-            className="inline-flex items-center justify-center px-8 py-3 text-sm font-mono font-bold text-white bg-primary hover:bg-zinc-900 dark:hover:bg-white dark:hover:text-zinc-900 transition-colors duration-300 border border-primary group"
+            className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-primary hover:bg-primary-hover text-white text-sm font-medium transition-colors shadow-sm"
           >
-            <span className="group-hover:-translate-x-1 transition-transform duration-200">&lt;</span>
-            <span className="mx-2">Return_to_Origin()</span>
+            <span className="material-icons text-base">arrow_back</span>
+            <span>Return Home</span>
           </Link>
         </div>
-      </div>
+      </main>
+
+      <Footer />
     </div>
   );
 }

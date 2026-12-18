@@ -28,10 +28,7 @@ export default function ProjectsSection() {
 											Product-led SaaS platform delivered to enterprise customers. Led product strategy, coordinated engineering and UX, and managed releases for a no-code AI chatbot platform.
 										</p>
 										<div className="flex gap-4 mt-3">
-											<a href="https://sitebotic.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">
-												Website →
-											</a>
-											<a href="https://sitebotic.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">
+											<a href="https://app.sitebotic.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">
 												Dashboard →
 											</a>
 										</div>

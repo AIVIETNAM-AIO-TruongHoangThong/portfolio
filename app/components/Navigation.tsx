@@ -3,112 +3,104 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
+import ThemeToggle from './ThemeToggle';
 
-
+const NAV_ITEMS = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'CV', href: '/cv' },
+  { label: 'Contact', href: '/contact' },
+];
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  
   const pathname = usePathname();
 
-  const getLinkClass = (path: string) => {
-    const isActive = path === '/' ? pathname === '/' : pathname?.startsWith(path);
-    return `px-4 py-2 text-sm font-mono transition-all ${
-      isActive
-        ? 'text-primary bg-white dark:bg-zinc-800 font-bold border border-zinc-200 dark:border-zinc-700'
-        : 'text-zinc-600 dark:text-zinc-300 hover:text-primary dark:hover:text-primary hover:bg-white dark:hover:bg-zinc-800 border border-transparent'
-    }`;
-  };
-
-  const getMobileLinkClass = (path: string) => {
-    const isActive = path === '/' ? pathname === '/' : pathname?.startsWith(path);
-    return `px-4 py-2 text-sm font-mono transition-all ${
-      isActive
-        ? 'text-primary bg-zinc-100 dark:bg-zinc-800 font-bold border-l-4 border-primary'
-        : 'text-zinc-600 dark:text-zinc-300 hover:text-primary hover:bg-zinc-100 dark:hover:bg-zinc-800 border-l-4 border-transparent'
-    }`;
-  };
+  const isRouteActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname?.startsWith(href);
 
   return (
-    <nav className="fixed w-full z-50 bg-background-light/90 dark:bg-background-dark/90 border-b border-zinc-300 dark:border-zinc-800 transition-colors duration-300">
+    <nav className="fixed top-0 w-full z-50 bg-canvas-light/85 dark:bg-canvas-dark/85 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800/80 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          <Link href="/" className="flex-shrink-0 flex items-center gap-3 hover:opacity-80 transition-opacity">
-            <div className="h-10 w-10 bg-primary/10 flex items-center justify-center border border-primary/20">
-              <span className="font-mono font-bold text-xl text-primary">&gt;_</span>
-            </div>
-            <span className="font-display font-medium text-xl tracking-tight hidden sm:block">
-              Thong Truong<span className="text-primary">.py</span>
+          <Link
+            href="/"
+            className="flex-shrink-0 flex items-center gap-3 group"
+          >
+            <span className="h-9 w-9 rounded-lg bg-primary text-white flex items-center justify-center font-display text-lg font-semibold shadow-sm group-hover:bg-primary-hover transition-colors">
+              T
+            </span>
+            <span className="font-display font-medium text-xl tracking-tight text-stone-900 dark:text-stone-100">
+              Thong Truong
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-4">
-            <div className="flex space-x-1 items-center bg-zinc-100 dark:bg-zinc-900/50 p-1 border border-zinc-300 dark:border-zinc-700">
-              <Link href="/" className={getLinkClass('/')}>
-                {"./home"}
-              </Link>
-              <Link href="/projects" className={getLinkClass('/projects')}>
-                {"./projects"}
-              </Link>
-              <Link href="/blog" className={getLinkClass('/blog')}>
-                {"./blog"}
-              </Link>
-              <Link href="/learning" className={getLinkClass('/learning')}>
-                {"./learning"}
-              </Link>
-              <Link href="/cv" className={getLinkClass('/cv')}>
-                {"./cv"}
-              </Link>
-              <Link href="/contact" className={getLinkClass('/contact')}>
-                {"./contact"}
-              </Link>
-            </div>
-
-            
+          <div className="hidden md:flex items-center gap-1 rounded-full bg-subtle-light/90 dark:bg-subtle-dark/90 p-1 border border-stone-200/80 dark:border-stone-800">
+            {NAV_ITEMS.map((item) => {
+              const active = isRouteActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`px-4 py-1.5 text-sm rounded-full transition-colors ${
+                    active
+                      ? 'bg-surface-light dark:bg-surface-dark text-stone-900 dark:text-stone-100 font-medium shadow-sm'
+                      : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
 
-          <div className="hidden md:flex">
+          <div className="hidden md:flex items-center gap-3">
+            <ThemeToggle />
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center px-6 py-2.5 border border-primary text-sm font-mono font-medium text-primary hover:bg-primary hover:text-white transition-all duration-300"
+              className="inline-flex items-center justify-center px-5 py-2 rounded-full bg-primary hover:bg-primary-hover text-white text-sm font-medium transition-colors shadow-sm"
             >
-              init_contact()
+              Get in Touch
             </Link>
           </div>
 
           <div className="md:hidden flex items-center gap-2">
-            
+            <ThemeToggle />
             <button
+              type="button"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-zinc-700 dark:text-zinc-300 hover:text-primary focus:outline-none p-2"
+              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMenuOpen}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 dark:border-stone-800 text-stone-700 dark:text-stone-300 hover:text-primary dark:hover:text-primary-light transition-colors"
             >
-              <span className="material-icons">{isMenuOpen ? 'close' : 'menu'}</span>
+              <span className="material-icons text-xl">
+                {isMenuOpen ? 'close' : 'menu'}
+              </span>
             </button>
           </div>
         </div>
 
-        {/* Mobile menu */}
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-zinc-300 dark:border-zinc-800">
-            <div className="flex flex-col space-y-2">
-              <Link href="/" onClick={() => setIsMenuOpen(false)} className={getMobileLinkClass('/')}>
-                {"./home"}
-              </Link>
-              <Link href="/projects" onClick={() => setIsMenuOpen(false)} className={getMobileLinkClass('/projects')}>
-                {"./projects"}
-              </Link>
-              <Link href="/blog" onClick={() => setIsMenuOpen(false)} className={getMobileLinkClass('/blog')}>
-                {"./blog"}
-              </Link>
-              <Link href="/learning" onClick={() => setIsMenuOpen(false)} className={getMobileLinkClass('/learning')}>
-                {"./learning"}
-              </Link>
-              <Link href="/cv" onClick={() => setIsMenuOpen(false)} className={getMobileLinkClass('/cv')}>
-                {"./cv"}
-              </Link>
-              <Link href="/contact" onClick={() => setIsMenuOpen(false)} className={getMobileLinkClass('/contact')}>
-                {"./contact"}
-              </Link>
+          <div className="md:hidden py-4 border-t border-stone-200/80 dark:border-stone-800/80">
+            <div className="flex flex-col space-y-1">
+              {NAV_ITEMS.map((item) => {
+                const active = isRouteActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={`px-4 py-2.5 text-sm rounded-xl transition-colors ${
+                      active
+                        ? 'bg-subtle-light dark:bg-subtle-dark text-primary dark:text-primary-light font-medium'
+                        : 'text-stone-600 dark:text-stone-300 hover:bg-subtle-light/60 dark:hover:bg-subtle-dark/60'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         )}
