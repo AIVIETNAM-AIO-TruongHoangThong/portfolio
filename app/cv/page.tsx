@@ -83,7 +83,7 @@ export default function CVPage() {
                 Summary
               </h2>
               <p className="text-sm leading-relaxed text-stone-600 dark:text-stone-300">
-                Software engineer with 5+ years of experience building high-concurrency real-time platforms, FinTech API integrations, and cloud-native AI systems. Grounded in Python, Node.js, Java, TypeScript, relational/NoSQL databases, networking, and OAuth 2.1 security, with a practical focus on architecture trade-offs, cost-aware AWS design, and cross-functional delivery.
+                Software engineer with 5+ years of experience building high-concurrency real-time platforms, FinTech API integrations, and cloud-native AI systems. Grounded in Python, Node.js, Java, TypeScript, relational and NoSQL databases, and distributed systems, with a practical focus on architecture trade-offs, cost-aware AWS design, and cross-functional delivery.
               </p>
             </section>
 
@@ -136,7 +136,7 @@ export default function CVPage() {
                     </p>
                   </div>
                   <span className="text-xs font-medium text-stone-500 dark:text-stone-400 shrink-0">
-                    Mar 2025 – Nov 2026
+                    Mar 2025 – Present
                   </span>
                 </div>
                 <ul className="list-disc list-outside ml-5 text-sm text-stone-600 dark:text-stone-300 space-y-1.5">
@@ -153,7 +153,7 @@ export default function CVPage() {
                     , a multi-tenant enterprise RAG platform enabling organizations to index web domains and deploy custom conversational AI agents via an embeddable SDK.
                   </li>
                   <li>
-                    <strong className="text-stone-900 dark:text-stone-100">Security &amp; Architecture Trade-Offs:</strong> Engineered OAuth 2.1 (PKCE) multi-tenant session isolation and asynchronous ingestion workflows; led cloud vs. VPS cost-benefit evaluations for lean operations.
+                    <strong className="text-stone-900 dark:text-stone-100">Cloud Modernization &amp; Agentic Delivery:</strong> Directing agentic coding workflows across application and Terraform codebases to accelerate the shift to a decoupled AWS serverless architecture while owning system design, multi-tenant isolation, and cost trade-offs.
                   </li>
                 </ul>
               </div>
@@ -209,49 +209,6 @@ export default function CVPage() {
               </div>
             </section>
 
-            {/* Technical Skills */}
-            <section className="space-y-3">
-              <h2 className="text-xs font-semibold text-primary dark:text-primary-light tracking-widest uppercase border-b border-stone-200 dark:border-stone-800 pb-2">
-                Technical Skills
-              </h2>
-              <dl className="grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-x-6 gap-y-2.5 text-sm">
-                <dt className="font-semibold text-stone-900 dark:text-stone-100">
-                  Cloud &amp; Infrastructure
-                </dt>
-                <dd className="text-stone-600 dark:text-stone-300">
-                  AWS (Lambda, Aurora Serverless v2, SQS, DynamoDB, S3, CloudFront, ECR, VPC, IAM, SSM, CloudWatch), Terraform, Docker, GitHub Actions
-                </dd>
-
-                <dt className="font-semibold text-stone-900 dark:text-stone-100">
-                  Languages &amp; Frameworks
-                </dt>
-                <dd className="text-stone-600 dark:text-stone-300">
-                  Python (FastAPI), Node.js, TypeScript, JavaScript (ES6+), Java (Spring Boot), Angular (v21+), React, Next.js, RxJS, SQL
-                </dd>
-
-                <dt className="font-semibold text-stone-900 dark:text-stone-100">
-                  Databases &amp; APIs
-                </dt>
-                <dd className="text-stone-600 dark:text-stone-300">
-                  PostgreSQL (pgvector), MySQL, MongoDB, Redis, REST APIs, GraphQL, WebSockets (STOMP), WebRTC
-                </dd>
-
-                <dt className="font-semibold text-stone-900 dark:text-stone-100">
-                  Data &amp; Applied AI
-                </dt>
-                <dd className="text-stone-600 dark:text-stone-300">
-                  PySpark, Apache Iceberg, Apache Airflow, Parquet, RAG architectures, AI Agents, PyTorch, Scikit-learn, XGBoost, LightGBM, CLIP
-                </dd>
-
-                <dt className="font-semibold text-stone-900 dark:text-stone-100">
-                  Security &amp; Systems
-                </dt>
-                <dd className="text-stone-600 dark:text-stone-300">
-                  OAuth 2.1 (PKCE), multi-tenant isolation, SSRF protection, HTTP/networking fundamentals, Linux
-                </dd>
-              </dl>
-            </section>
-
             {/* Selected Projects & Applied AI Research */}
             <section className="space-y-6">
               <h2 className="text-xs font-semibold text-primary dark:text-primary-light tracking-widest uppercase border-b border-stone-200 dark:border-stone-800 pb-2">
@@ -273,14 +230,10 @@ export default function CVPage() {
                 </p>
                 <ul className="list-disc list-outside ml-5 text-xs text-stone-600 dark:text-stone-300 space-y-1.5 leading-relaxed pt-0.5">
                   <li>
-                    Re-architecting the multi-tenant RAG platform onto a scale-to-zero AWS serverless stack via Terraform: 6 ARM64 Lambda functions (FastAPI with Lambda Web Adapter + SQS-decoupled discovery, tiered fast-HTTP/Chromium crawlers, and embedder workers), Aurora Serverless v2 (PostgreSQL 16 +{' '}
-                    <code className="font-mono text-[11px] bg-stone-100 dark:bg-stone-800 px-1 rounded">pgvector</code>
-                    ), and DynamoDB (state, SHA-256 content deduplication, and leases replacing Redis).
+                    Re-architecting the multi-tenant RAG platform onto an event-driven, scale-to-zero AWS serverless architecture provisioned with Terraform—decoupling asynchronous web crawling and embedding workloads via SQS and Lambda, backed by Aurora Serverless v2 (PostgreSQL/pgvector) and DynamoDB for state and content deduplication.
                   </li>
                   <li>
-                    Fronted by S3 + CloudFront (OAC) for the Admin UI, embeddable widget, and{' '}
-                    <code className="font-mono text-[11px] bg-stone-100 dark:bg-stone-800 px-1 rounded">X-Origin-Verify</code>
-                    -protected API, with least-privilege IAM, SSRF guardrails, SSM Parameter Store secrets, and CloudWatch alarms (targeting ~$0.50–$1/mo idle).
+                    Securing edge delivery and tenant boundaries with S3, CloudFront (OAC), least-privilege IAM, SSRF protections, SSM Parameter Store, and CloudWatch observability—translating architecture specs and automated verification into reproducible cloud infrastructure via AI-assisted implementation to eliminate single-server bottlenecks and minimize idle cost.
                   </li>
                 </ul>
                 <div className="pt-0.5 text-xs">
