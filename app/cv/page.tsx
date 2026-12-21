@@ -448,11 +448,15 @@ export default function CVPage() {
               </h2>
               <ul className="space-y-2.5 text-sm">
                 <li className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                  <div className="flex flex-wrap items-baseline gap-x-2">
+                  <div>
                     <strong className="text-stone-900 dark:text-stone-100">
                       AWS Certified Solutions Architect – Associate
                     </strong>
-                    <span className="text-xs text-stone-500 dark:text-stone-400">
+                    <div className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                      Validation ID:{' '}
+                      <code className="font-mono text-[11px] text-stone-700 dark:text-stone-300 bg-stone-100 dark:bg-stone-800 px-1 rounded">
+                        d01693cef25c4023a988848f29cfa862
+                      </code>{' '}
                       ·{' '}
                       <a
                         href="https://aws.amazon.com/verification"
@@ -462,7 +466,7 @@ export default function CVPage() {
                       >
                         Verify
                       </a>
-                    </span>
+                    </div>
                   </div>
                   <span className="text-xs font-medium text-stone-500 dark:text-stone-400 shrink-0">
                     Dec 2026 – Dec 2029
