@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import Link from 'next/link';
@@ -12,6 +13,45 @@ export function generateStaticParams() {
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+function getCoverImage(slug: string) {
+  if (slug === 'the-detective-vs-the-blacksmith') {
+    return '/detective_blacksmith_cover.jpg';
+  }
+  if (slug === 'learning-ai-changed-how-i-see-software-industry') {
+    return '/enterprise_ai_cover.jpg';
+  }
+  return '/ai_engineering_blog_cover_v2.jpg';
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getBlogPostBySlug(slug) || BLOG_POSTS[0];
+  const coverImage = getCoverImage(post.slug);
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    keywords: post.tags,
+    alternates: { canonical: `/blog/${post.slug}/` },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      url: `https://thongtruong.com/blog/${post.slug}/`,
+      type: 'article',
+      publishedTime: new Date(post.date).toISOString(),
+      authors: [post.author],
+      tags: post.tags,
+      images: [{ url: coverImage, alt: post.title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: post.excerpt,
+      images: [coverImage],
+    },
+  };
 }
 
 export default async function BlogPostDetail({ params }: PageProps) {

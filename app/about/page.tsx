@@ -1,6 +1,14 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
+
+export const metadata: Metadata = {
+  title: 'About',
+  description:
+    'Background across software engineering, cloud architecture (AWS SAA-C03), data engineering, and applied AI research through AI VIET NAM.',
+  alternates: { canonical: '/about/' },
+};
 
 const PILLARS = [
   {
