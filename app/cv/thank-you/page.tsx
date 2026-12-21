@@ -39,7 +39,7 @@ export default function CVThankYouPage() {
 
             <div className="space-y-6">
               <a
-                href="https://drive.google.com/file/d/1033x5fGBokA9kwlq2C2r1H6WIJnezTT-/view?usp=sharing"
+                href="https://drive.google.com/file/d/1OqPdiWRu-0KBhTfCjxQgWYCzcb8aTyA5/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-medium text-white bg-primary hover:bg-primary-hover transition-colors shadow-sm"

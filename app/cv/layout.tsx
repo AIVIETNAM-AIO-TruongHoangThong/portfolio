@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     template: '%s | Thong Truong',
   },
   description:
-    'Curriculum Vitae of Truong Hoang Thong — Software Engineer, AWS Certified Solutions Architect – Associate (SAA-C03), Data Lakehouse & Applied AI Systems.',
+    'Curriculum Vitae of Truong Hoang Thong — Software Engineer specializing in Cloud, Data & Applied AI Systems.',
   alternates: { canonical: '/cv/' },
 };
 
