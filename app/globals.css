@@ -12,3 +12,61 @@
 ::selection {
   @apply bg-teal-700/20 text-stone-900 dark:bg-teal-400/25 dark:text-stone-50;
 }
+
+/* Interactive AWS architecture diagram flow animation */
+@keyframes dashFlow {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.aws-flow-path {
+  transition: opacity 0.22s ease, stroke-width 0.22s ease;
+}
+
+.aws-flow-path.dimmed {
+  opacity: 0.14;
+}
+
+.aws-flow-path.active {
+  opacity: 1;
+  stroke-dasharray: 8 6;
+  animation: dashFlow 0.9s linear infinite;
+}
+
+.aws-flow-badge {
+  cursor: pointer;
+  transition: opacity 0.22s ease, transform 0.18s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.aws-flow-badge.dimmed {
+  opacity: 0.22;
+}
+
+.aws-flow-badge.active {
+  opacity: 1;
+  transform: scale(1.18);
+}
+
+.aws-node-card {
+  cursor: pointer;
+  transition: opacity 0.22s ease, filter 0.22s ease;
+}
+
+.aws-node-card.dimmed {
+  opacity: 0.28;
+}
+
+.aws-node-card.active {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(237, 113, 0, 0.5));
+}
+
+.aws-node-card:hover {
+  opacity: 1;
+}

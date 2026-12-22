@@ -14,6 +14,19 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    id: 'rearchitecting-sitebotic-aws-serverless',
+    slug: 'rearchitecting-sitebotic-aws-serverless',
+    title: 'From a 16 GB Monolith to a $0.15 AWS Staging Bill: Re-Architecting SiteBotic After AWS SAA-C03',
+    subtitle: 'How replacing a single-VPS crawl-and-chat monolith with tiered AWS serverless ingestion and a direct parallel RAG path made re-crawls 4.3× faster and cut warm chat time-to-first-token by 4×.',
+    date: 'December 22, 2026',
+    readTime: '7 min read',
+    author: 'Thong Truong',
+    category: 'Cloud & AI Systems Architecture',
+    tags: ['AWS SAA-C03', 'Serverless', 'RAG Architecture', 'FinOps', 'SiteBotic'],
+    excerpt: 'After earning AWS SAA-C03, I wanted to prove the architecture on a real production AI app instead of a toy demo. Here is the migration of SiteBotic from a 16 GB VPS to AWS serverless, with an interactive architecture diagram, measured before/after benchmarks, and a $0.15 bill.',
+    featured: true,
+  },
+  {
     id: 'the-detective-vs-the-blacksmith',
     slug: 'the-detective-vs-the-blacksmith',
     title: 'The Detective vs. The Blacksmith: Demystifying Data Science vs. Artificial Intelligence',
@@ -24,7 +37,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Disciplines & Systems Thinking',
     tags: ['Data Science', 'Artificial Intelligence', 'Computer Science', 'Systems Architecture', 'Mental Models'],
     excerpt: 'Ever notice how Data Science job postings welcome economists and biologists, while AI roles demand deep CS/IT engineering foundations? It is not arbitrary HR gatekeeping. They represent two perpendicular axes of technical intellect: The Detective vs. The Blacksmith.',
-    featured: true,
+    featured: false,
   },
   {
     id: 'learning-ai-changed-how-i-see-software-industry',

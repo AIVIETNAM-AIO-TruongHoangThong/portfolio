@@ -4,6 +4,7 @@ import Footer from '../../components/Footer';
 import Link from 'next/link';
 import Image from 'next/image';
 import { BLOG_POSTS, getBlogPostBySlug } from '../posts';
+import SiteboticAwsMigrationPost from '../components/SiteboticAwsMigrationPost';
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({
@@ -16,6 +17,9 @@ interface PageProps {
 }
 
 function getCoverImage(slug: string) {
+  if (slug === 'rearchitecting-sitebotic-aws-serverless') {
+    return '/sitebotic_aws_migration_cover.jpg';
+  }
   if (slug === 'the-detective-vs-the-blacksmith') {
     return '/detective_blacksmith_cover.jpg';
   }
@@ -103,13 +107,7 @@ export default async function BlogPostDetail({ params }: PageProps) {
           {/* Blog Cover Image */}
           <div className="my-8 w-full">
             <Image
-              src={
-                post.id === 'the-detective-vs-the-blacksmith'
-                  ? '/detective_blacksmith_cover.jpg'
-                  : post.id === 'learning-ai-changed-how-i-see-software-industry'
-                  ? '/enterprise_ai_cover.jpg'
-                  : '/ai_engineering_blog_cover_v2.jpg'
-              }
+              src={getCoverImage(post.slug)}
               alt={`${post.category} Cover`}
               width={1200}
               height={675}
@@ -129,7 +127,9 @@ export default async function BlogPostDetail({ params }: PageProps) {
 
           {/* Article Body Content */}
           <div className="prose prose-stone dark:prose-invert max-w-none space-y-12 text-stone-800 dark:text-stone-200 text-base sm:text-lg leading-relaxed font-sans">
-            {post.id === 'the-detective-vs-the-blacksmith' ? (
+            {post.id === 'rearchitecting-sitebotic-aws-serverless' ? (
+              <SiteboticAwsMigrationPost />
+            ) : post.id === 'the-detective-vs-the-blacksmith' ? (
               <DetectiveVsBlacksmithContent />
             ) : post.id === 'learning-ai-changed-how-i-see-software-industry' ? (
               <LearningAiContent />
